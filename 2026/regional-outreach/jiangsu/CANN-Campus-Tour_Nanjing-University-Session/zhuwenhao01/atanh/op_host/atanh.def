@@ -1,0 +1,27 @@
+# atanh 算子定义文件（CANN 自定义算子 opdef 约定）
+#
+# 描述算子的名称、输入输出、数据类型、数据格式与维度约束，
+# 由 CANN 算子编译器 (asc_opc) 在构建时解析。
+
+Name: "Atanh"
+Desc: "Element-wise inverse hyperbolic tangent: atanh(x) = 0.5 * ln((1+x)/(1-x))"
+Version: "1.0"
+
+OpDef: Atanh {
+  input {
+    name: "x"
+    type: "DT_FLOAT16"
+    format: "ND"
+    dims {
+      size: 4
+    }
+  }
+  output {
+    name: "y"
+    type: "DT_FLOAT16"
+    format: "ND"
+    dims {
+      size: 4
+    }
+  }
+}

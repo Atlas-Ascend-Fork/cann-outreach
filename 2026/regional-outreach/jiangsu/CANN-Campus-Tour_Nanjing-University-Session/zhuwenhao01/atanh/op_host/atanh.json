@@ -1,0 +1,28 @@
+{
+  "op": "Atanh",
+  "api_version": "v1",
+  "version": "1.0",
+  "input": [
+    {
+      "name": "x",
+      "required": true,
+      "data_type": ["float16"],
+      "format": "ND",
+      "rank": 4
+    }
+  ],
+  "output": [
+    {
+      "name": "y",
+      "required": true,
+      "data_type": ["float16"],
+      "format": "ND",
+      "rank": 4
+    }
+  ],
+  "attrs": [],
+  "kernel": {
+    "type": "ascendc",
+    "name": "atanh"
+  }
+}
