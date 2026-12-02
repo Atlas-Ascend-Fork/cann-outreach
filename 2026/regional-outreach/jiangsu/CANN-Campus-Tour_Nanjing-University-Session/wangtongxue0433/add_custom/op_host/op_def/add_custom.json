@@ -1,0 +1,114 @@
+{
+  "api_version": "4.0.0",
+  "operator": {
+    "name": "AddCustom",
+    "origin": "CANN",
+    "description": "add_custom 逐元素加法算子: z = x + y, 输入输出均为 float16 2 维 (ND) 张量",
+    "supported_arch": ["Ascend910B"],
+    "redirection": "",
+    "version": "1.0.0",
+    "op_id": {
+      "type": "manual",
+      "value": 3100
+    },
+    "original_data_type": ["float16"],
+    "domain": "CPU",
+    "parameters": {
+      "public": [
+        {
+          "name": "x",
+          "format": "ND",
+          "dtype": ["float16"],
+          "const": false,
+          "required": true,
+          "range": "[]",
+          "is_tensor_list": false,
+          "origin": "CANN"
+        },
+        {
+          "name": "y",
+          "format": "ND",
+          "dtype": ["float16"],
+          "const": false,
+          "required": true,
+          "range": "[]",
+          "is_tensor_list": false,
+          "origin": "CANN"
+        },
+        {
+          "name": "z",
+          "format": "ND",
+          "dtype": ["float16"],
+          "const": false,
+          "required": true,
+          "range": "[]",
+          "is_tensor_list": false,
+          "origin": "CANN"
+        }
+      ]
+    },
+    "properties": {
+      "public": [
+        {
+          "name": "x",
+          "type": "Tensor",
+          "required": true
+        },
+        {
+          "name": "y",
+          "type": "Tensor",
+          "required": true
+        },
+        {
+          "name": "z",
+          "type": "Tensor",
+          "required": true
+        }
+      ]
+    },
+    "infer_shape": {
+      "custom_infer": "AddCustomInferShape"
+    },
+    "infer_dtype": {
+      "custom_infer": "AddCustomInferDtype"
+    },
+    "tiling": {
+      "plugin": {
+        "name": "AddCustomTiling",
+        "version": "v1.0",
+        "tiling_key": "AddCustomTilingKey",
+        "tiling_func": "TilingAddCustom",
+        "so_path": "libadd_custom_tiling.so"
+      }
+    },
+    "compile": {
+      "type": "ascendc",
+      "kernel": {
+        "file": "add_custom.cpp",
+        "build_options": "",
+        "include_dirs": ["op_host"]
+      },
+      "tiling": {
+        "file": "add_custom_tiling.cpp",
+        "build_options": "",
+        "include_dirs": []
+      }
+    },
+    "execution": {
+      "type": "ascend",
+      "kernel_list": [
+        {
+          "name": "add_custom",
+          "file": "add_custom.o",
+          "entry": "add_custom",
+          "soc_version": [],
+          "dtype": "float16",
+          "dtype_combinations": [["float16", "float16", "float16"]],
+          "original": true,
+          "build_options": "",
+          "kernel_type": "KERNEL_TYPE_VECTOR"
+        }
+      ]
+    }
+  }
+}
