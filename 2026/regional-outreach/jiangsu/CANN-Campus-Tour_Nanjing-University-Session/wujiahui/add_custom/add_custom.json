@@ -1,0 +1,34 @@
+{
+    "api_version": "Ge1.0.1",
+    "operator": {
+        "name": "AddCustom",
+        "origin": "Custom",
+        "description": "Element-wise addition: z = x + y (2D [N2,N1], float16, ND)",
+        "redistribution": "None",
+        "domain": "Custom",
+        "tags": ["math", "elementwise"],
+        "data_type": [
+            "float16"
+        ],
+        "inputs": [
+            {
+                "name": "x",
+                "tensor_format": ["ND"],
+                "data_type": ["float16"]
+            },
+            {
+                "name": "y",
+                "tensor_format": ["ND"],
+                "data_type": ["float16"]
+            }
+        ],
+        "outputs": [
+            {
+                "name": "z",
+                "tensor_format": ["ND"],
+                "data_type": ["float16"]
+            }
+        ],
+        "attrs": []
+    }
+}
