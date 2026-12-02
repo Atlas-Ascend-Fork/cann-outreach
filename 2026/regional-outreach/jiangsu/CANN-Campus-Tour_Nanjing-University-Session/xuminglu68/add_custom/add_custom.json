@@ -1,0 +1,10 @@
+{
+    "op": "add_customer",
+    "input": [
+        {"name": "x1", "type": "float32"},
+        {"name": "x2", "type": "float32"}
+    ],
+    "output": [
+        {"name": "out", "type": "float32"}
+    ]
+}
