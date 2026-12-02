@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package atanh;
+
+// atanh 算子定义: y = atanh(x)（逐元素反双曲正切）
+// 输入: x —— float16, 4 维 [N4, N3, N2, N1], ND 格式
+// 输出: y —— float16, 4 维 [N4, N3, N2, N1], ND 格式
+message Atanh {
+  Tensor x = 1;
+  Tensor y = 2;
+}
+
+message Tensor {
+  repeated int64 dims = 1;   // 形状
+  int32 dtype = 2;           // 数据类型
+  int32 format = 3;          // 数据格式
+}
