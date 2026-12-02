@@ -1,0 +1,42 @@
+# add_custom 算子定义文件（OpDef）
+# 逐元素加法：z = x + y
+# 输入 x、y 与输出 z 均为 2 维（如 [N2, N1]）float16 张量，ND 格式。
+
+OpDef("add_custom") {
+    "cost_model" = "default"
+    "original_name" = "add_custom"
+    "origin" = "user_defined"
+    "version" = "1.0"
+    "support_list" = []
+
+    Input("x", DT_FLOAT16) {
+        "format" = "ND"
+        "shape" = {
+            "dim" = ["shape" = -1, "step" = 1]
+            "dim" = ["shape" = -1, "step" = 1]
+        }
+    }
+    Input("y", DT_FLOAT16) {
+        "format" = "ND"
+        "shape" = {
+            "dim" = ["shape" = -1, "step" = 1]
+            "dim" = ["shape" = -1, "step" = 1]
+        }
+    }
+    Output("z", DT_FLOAT16) {
+        "format" = "ND"
+        "shape" = {
+            "dim" = ["shape" = -1, "step" = 1]
+            "dim" = ["shape" = -1, "step" = 1]
+        }
+    }
+
+    Kernel("add_custom") {
+        "ccpu" = []
+        "ascendc" = "add_custom"
+    }
+    Tiling("add_custom") {
+        "ccpu" = []
+        "ascendc" = "add_custom_tiling"
+    }
+}
