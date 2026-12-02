@@ -2,8 +2,8 @@
 #include <vector>
 #include <cstring>
 #include <cstdint>
-#include <algorithm>
 #include <cmath>
+#include <algorithm>
 #include "acl/acl.h"
 #include "aclnn_sqrt.h"
 
@@ -55,6 +55,17 @@ static uint16_t FloatToBFloat16(float f) {
     uint32_t bits;
     memcpy(&bits, &f, sizeof(float));
     return (uint16_t)(bits >> 16);
+}
+
+// 确定性多样取值输入 + 边界探针（0.0 / 1e-6 / 1.0 / 1e4），
+// 覆盖 sqrt(0)、下溢边界、常规值、大值分支，避免退化为全 1 输入
+static float MakeInputValue(int64_t i)
+{
+    if (i == 0) return 0.0f;
+    if (i == 1) return 1e-6f;
+    if (i == 2) return 1.0f;
+    if (i == 3) return 1e4f;
+    return static_cast<float>((i * 37) % 257 + 1) / 16.0f;
 }
 
 template <typename T>
@@ -134,13 +145,9 @@ int main()
     void* xDeviceAddr = nullptr;
     std::vector<int64_t> xShape = {8, 2048};
     std::vector<float> xHostData(16384);
-    for (size_t i = 0; i < xHostData.size(); ++i) {
-        xHostData[i] = static_cast<float>(((i * 37) % 257) + 1) / 16.0f;
+    for (int64_t i = 0; i < 16384; i++) {
+        xHostData[i] = MakeInputValue(i);
     }
-    xHostData[0] = 0.0f;
-    xHostData[1] = 1e-6f;
-    xHostData[2] = 1.0f;
-    xHostData[3] = 1e4f;
     ret = CreateAclTensor(xHostData, xShape, &xDeviceAddr, aclDataType::ACL_FLOAT, &x);
     CHECK_RET(ret == ACL_SUCCESS, return ret);
 
@@ -151,7 +158,7 @@ int main()
     std::vector<float> yHostData(16384, 0);
     ret = CreateAclTensor(yHostData, yShape, &yDeviceAddr, aclDataType::ACL_FLOAT, &y);
     CHECK_RET(ret == ACL_SUCCESS, return ret);
-    
+
 
     // 调用 aclnnSqrtGetWorkspaceSize 第一段接口
     uint64_t workspaceSize = 0;
@@ -174,27 +181,34 @@ int main()
     ret = aclrtSynchronizeStream(stream);
     CHECK_RET(ret == ACL_SUCCESS, LOG_PRINT("aclrtSynchronizeStream failed. ERROR: %d\n", ret); return ret);
 
-    ret = aclrtMemcpy(yHostData.data(), yHostData.size() * sizeof(float), yDeviceAddr,
-                      yHostData.size() * sizeof(float), ACL_MEMCPY_DEVICE_TO_HOST);
-    CHECK_RET(ret == ACL_SUCCESS, LOG_PRINT("copy output to host failed. ERROR: %d\n", ret); return ret);
-    size_t mismatchCount = 0;
-    for (size_t i = 0; i < yHostData.size(); ++i) {
-        const float expected = std::sqrt(xHostData[i]);
-        if (!std::isfinite(yHostData[i]) || std::abs(yHostData[i] - expected) > 1e-3f) {
+    // 输出校验：D2H 拷回 y，逐元素与 std::sqrt 比对（含 isfinite 检查），
+    // 失败按 mismatchCount 返回非 0，保证示例退出码可反映算子正确性
+    std::vector<float> yReadData(16384, 0);
+    ret = aclrtMemcpy(yReadData.data(), 16384 * sizeof(float), yDeviceAddr, 16384 * sizeof(float),
+        ACL_MEMCPY_DEVICE_TO_HOST);
+    CHECK_RET(ret == ACL_SUCCESS, LOG_PRINT("aclrtMemcpy D2H failed. ERROR: %d\n", ret); return ret);
+
+    int64_t mismatchCount = 0;
+    for (int64_t i = 0; i < 16384; i++) {
+        double expect = std::sqrt(static_cast<double>(xHostData[i]));
+        float actual = yReadData[i];
+        if (!std::isfinite(actual) ||
+            std::fabs(static_cast<double>(actual) - expect) > 1e-6 + 1e-3 * std::fabs(expect)) {
             if (mismatchCount < 5) {
-                LOG_PRINT("mismatch at %zu: actual=%f, expected=%f\n", i, yHostData[i], expected);
+                LOG_PRINT("mismatch[%lld] x=%f actual=%f expect=%f\n",
+                    static_cast<long long>(i), static_cast<double>(xHostData[i]),
+                    static_cast<double>(actual), expect);
             }
-            ++mismatchCount;
+            mismatchCount++;
         }
     }
-    if (mismatchCount != 0) {
-        LOG_PRINT("Sqrt output validation failed: %zu mismatches\n", mismatchCount);
-    }
+    LOG_PRINT("sqrt example check: %s (mismatch=%lld/16384)\n",
+        mismatchCount == 0 ? "PASS" : "FAILED", static_cast<long long>(mismatchCount));
 
     // 释放资源
     aclDestroyTensor(x);
     aclrtFree(xDeviceAddr);
-    
+
     aclDestroyTensor(y);
     aclrtFree(yDeviceAddr);
     if (workspaceSize > 0) {

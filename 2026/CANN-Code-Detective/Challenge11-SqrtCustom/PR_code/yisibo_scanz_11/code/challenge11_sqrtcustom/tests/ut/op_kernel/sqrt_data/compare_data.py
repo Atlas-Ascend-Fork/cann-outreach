@@ -3,6 +3,12 @@
 
 import sys
 import numpy as np
+try:
+    # ml_dtypes 仅在比对 bfloat16/fp8 数据时需要，算子本身只输出 fp16/fp32，
+    # 环境未安装时不应让整个比对脚本硬失败
+    from ml_dtypes import bfloat16
+except ImportError:
+    bfloat16 = None
 import glob
 import os
 
@@ -66,7 +72,8 @@ def compare_data_float(golden_file_lists, output_file_lists, d_type):
     elif d_type == "float64":
         np_dtype = np.float64
     elif d_type == "bfloat16":
-        from ml_dtypes import bfloat16
+        if bfloat16 is None:
+            raise RuntimeError("comparing bfloat16 requires the optional dependency ml_dtypes")
         np_dtype = bfloat16
     elif d_type == "hifloat32":
         np_dtype = np.float32

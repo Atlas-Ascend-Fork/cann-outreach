@@ -1,43 +1,45 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+#
+# Sqrt kernel UT 测试数据生成
+# 与 tests/ut/op_kernel/test_sqrt.cpp 的 MakeInputValue 完全一致：
+#   v = 0.25 + 0.25*((i*7919)%64)，i%97==0 → 0.0，i%131==0 → 65504.0，i%149==0 → 6.103515625e-05
+# 取值全部为 fp16/fp32 精确可表示数，golden 用 float64 sqrt 后转回输入 dtype。
+# 生成 float32/float16 两套 input + golden，供 compare_data.py 与 kernel UT 输出 bin 比对。
 
 import os
 import glob
 import numpy as np
 
+
 def impl(x):
-    # 验算函数：逐元素 sqrt，float64 中间计算，最后一次性转回输入 dtype（约定输入 x >= 0）
+    # 逐元素 sqrt；float64 往返对 float16/float32 无损，最后转回输入 dtype
     dtype = x.dtype
     return np.sqrt(x.astype(np.float64)).astype(dtype)
 
 
+def make_input(num):
+    i = np.arange(num, dtype=np.int64)
+    v = 0.25 + 0.25 * ((i * 7919) % 64)
+    v = v.astype(np.float64)
+    v[i % 97 == 0] = 0.0
+    v[i % 131 == 0] = 65504.0
+    v[i % 149 == 0] = 6.103515625e-05  # fp16 最小正规数
+    return v
+
+
 if __name__ == "__main__":
-    # 清理bin文件
+    # 清理 bin 文件
     for f in glob.glob("*.bin"):
         os.remove(f)
-    
-    # 从 JSON 第一个 case 获取参数
-    d_type = "float32"
-    # 当前 kernel UT 仅运行 float32；无需为未测试的 dtype 引入额外依赖。
-    np_type = np.float32
-    
-    # 生成输入数据
-    indices = np.arange(8 * 2048, dtype=np.int64)
-    input_x = (((indices * 37) % 257 + 1) / 16.0).astype(np.float32).reshape(8, 2048)
-    input_x.flat[:4] = [0.0, 1e-6, 1.0, 1e4]
 
-    
-    # 计算 golden 数据
-    golden = impl(input_x)
-    
-    # 保存数据到文件
-    input_x.astype(np_type).tofile(f"{d_type}_input_sqrt_x.bin")
-    if golden is not None:
-        if isinstance(golden, (list, tuple)):
-            with open("float32_golden_sqrt.bin", "wb") as _f:
-                for _g in golden:
-                    _g.astype(np_type).tofile(_f)
-        else:
-            golden.astype(np_type).tofile("float32_golden_sqrt.bin")
-    
-    print(f"生成完成: dtype={d_type}")
+    num = 8 * 2048  # 16384（题面 shape）
+
+    for d_type, np_type in (("float32", np.float32), ("float16", np.float16)):
+        input_x = make_input(num).astype(np_type)
+        golden = impl(input_x)
+
+        input_x.tofile(f"{d_type}_input_sqrt_x.bin")
+        golden.tofile(f"{d_type}_golden_sqrt.bin")
+        print(f"生成完成: dtype={d_type} N={num} "
+              f"min={input_x.min()} max={input_x.max()} zeros={int((input_x == 0).sum())}")

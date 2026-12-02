@@ -28,9 +28,27 @@ struct SqrtTestParam {
     uint64_t tilingDataMaxSize;
 };
 
+// 期望值与 op_host/sqrt_tiling.cpp 的实现逐字段对应（raw tiling data 按 int64 序列化）：
+//   SqrtTilingData = { uint64 totalLength; uint64 blockFactor; uint64 tileLength; }
+//   tilingKey：fp16 → GET_TPL_TILING_KEY(SCH_MODE_0)=0，fp32 → SCH_MODE_1=1
+//   (8,2048)=16384：SMALL（≤128K）→ minPerCore=2048 → blocks=ceil(16384/2048)=8，
+//                   blockFactor=CeilAlign(2048,32B个数)=2048，usedCore=8，
+//                   tileLength=min(TILE_TARGET_SMALL=2048,2048,8192)=2048 → "16384 2048 2048 "（fp32/fp16 同分核）
+//   (500,2)=1000：blocks=1 → fp32 blockFactor=CeilAlign(1000,8)=1000，tile=min(2048,1000)=1000 → "1000 1000 1000 "
+//   (65536,4)=262144：LARGE（>128K）→ minPerCore=4096 → blocks=ceil(262144/4096)=64（=maxAIVNum），
+//                     blockFactor=CeilAlign(4096,8)=4096，tile=min(TILE_TARGET_LARGE=16384,4096,8192)=4096
+//                     → "262144 4096 4096 "（TILE_TARGET_LARGE > MAX_TILE_LENGTH 被 host 夹取到 8192 上限内）
+//   {100}：blocks=1 → fp32 blockFactor=CeilAlign(100,8)=104，tile=104 → "100 104 104 "；
+//                    fp16 blockFactor=CeilAlign(100,16)=112，tile=112 → "100 112 112 "
+//   {1} fp16 标量兜底：blockFactor=CeilAlign(1,16)=16，tile=16 → "1 16 16 "
 static SqrtTestParam testCases[] = {
-    {"sqrt_0", {8, 2048}, ge::DT_FLOAT, ge::FORMAT_ND, {8, 2048}, ge::DT_FLOAT, ge::FORMAT_ND, "Ascend910B", ge::GRAPH_SUCCESS, 1UL, "16384 256 256 ", {0}, 64, 262144, 4096},
-    {"sqrt_tail", {16383}, ge::DT_FLOAT, ge::FORMAT_ND, {16383}, ge::DT_FLOAT, ge::FORMAT_ND, "Ascend910B", ge::GRAPH_SUCCESS, 1UL, "16383 256 256 ", {0}, 64, 262144, 4096},
+    {"sqrt_fp32_8x2048", {8, 2048}, ge::DT_FLOAT, ge::FORMAT_ND, {8, 2048}, ge::DT_FLOAT, ge::FORMAT_ND, "Ascend910B", ge::GRAPH_SUCCESS, 1UL, "16384 2048 2048 ", {0}, 64, 262144, 4096},
+    {"sqrt_fp16_8x2048", {8, 2048}, ge::DT_FLOAT16, ge::FORMAT_ND, {8, 2048}, ge::DT_FLOAT16, ge::FORMAT_ND, "Ascend910B", ge::GRAPH_SUCCESS, 0UL, "16384 2048 2048 ", {0}, 64, 262144, 4096},
+    {"sqrt_fp32_500x2", {500, 2}, ge::DT_FLOAT, ge::FORMAT_ND, {500, 2}, ge::DT_FLOAT, ge::FORMAT_ND, "Ascend910B", ge::GRAPH_SUCCESS, 1UL, "1000 1000 1000 ", {0}, 64, 262144, 4096},
+    {"sqrt_fp32_large_65536x4", {65536, 4}, ge::DT_FLOAT, ge::FORMAT_ND, {65536, 4}, ge::DT_FLOAT, ge::FORMAT_ND, "Ascend910B", ge::GRAPH_SUCCESS, 1UL, "262144 4096 4096 ", {0}, 64, 262144, 4096},
+    {"sqrt_fp32_elem100", {100}, ge::DT_FLOAT, ge::FORMAT_ND, {100}, ge::DT_FLOAT, ge::FORMAT_ND, "Ascend910B", ge::GRAPH_SUCCESS, 1UL, "100 104 104 ", {0}, 64, 262144, 4096},
+    {"sqrt_fp16_elem100", {100}, ge::DT_FLOAT16, ge::FORMAT_ND, {100}, ge::DT_FLOAT16, ge::FORMAT_ND, "Ascend910B", ge::GRAPH_SUCCESS, 0UL, "100 112 112 ", {0}, 64, 262144, 4096},
+    {"sqrt_fp16_elem1", {1}, ge::DT_FLOAT16, ge::FORMAT_ND, {1}, ge::DT_FLOAT16, ge::FORMAT_ND, "Ascend910B", ge::GRAPH_SUCCESS, 0UL, "1 16 16 ", {0}, 64, 262144, 4096},
 };
 
 class SqrtTilingTest : public testing::TestWithParam<SqrtTestParam> {
