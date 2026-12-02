@@ -1,0 +1,20 @@
+{
+    "op": "AtanhCustom",
+    "input": [
+        {
+            "name": "x",
+            "type": "float16",
+            "format": "ND"
+        }
+    ],
+    "output": [
+        {
+            "name": "y",
+            "type": "float16",
+            "format": "ND"
+        }
+    ],
+    "attr": [],
+    "opPattern": "Elewise",
+    "dynamicShapeSupport": true
+}
