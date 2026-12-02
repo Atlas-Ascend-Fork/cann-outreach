@@ -1,0 +1,31 @@
+// ---------------------------------------------------------------------------
+// add_custom.proto
+//
+// Operator definition (OpDef) for the AddCustom Ascend C custom operator.
+//
+//   z = x + y   (element-wise)
+//
+//   x, y, z : 2-D [N2, N1] tensors, fp16, ND layout
+//
+// The `def` tool turns this file into add_custom_def.cpp, which registers the
+// operator (name, inputs/outputs, tiling and shape-infer callbacks).
+// ---------------------------------------------------------------------------
+syntax = "proto3";
+package ascendc;
+
+message AddCustom {
+  // Host-side tiling entry point (implemented in add_custom_tiling.cpp).
+  option (ai_core.register_tiling) = "AddCustomTiling";
+
+  // Shape-inference entry point (implemented in add_custom.cpp).
+  option (ai_core.shape_infer) = "AddCustomInferShape";
+
+  // Input tensor x : fp16, ND, 2-D [N2, N1].
+  tensor x = 1 [(ai_core.tensor) = {format: ND, dtype: FP16}];
+
+  // Input tensor y : fp16, ND, 2-D [N2, N1].
+  tensor y = 2 [(ai_core.tensor) = {format: ND, dtype: FP16}];
+
+  // Output tensor z : fp16, ND, 2-D [N2, N1].
+  tensor z = 3 [(ai_core.tensor) = {format: ND, dtype: FP16}];
+}
