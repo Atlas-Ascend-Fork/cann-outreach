@@ -1,0 +1,57 @@
+{
+    "api_version": "1.0.0",
+    "operator": {
+        "name": "add_custom",
+        "desc": "Element-wise addition for 2D float16 ND tensors: z = x + y",
+        "domain": "CPU",
+        "version": "1.0",
+        "original_name": "add_custom",
+        "type": "Custom",
+        "icon": "op_icon",
+        "inputs": [
+            {
+                "name": "x",
+                "required": true,
+                "shape": {
+                    "min": {"dims": [1, 1]},
+                    "max": {"dims": [4096, 4096]},
+                    "format": "ND"
+                },
+                "data_type": {
+                    "data_type_type": ["FORMAT_FLOAT16"]
+                }
+            },
+            {
+                "name": "y",
+                "required": true,
+                "shape": {
+                    "min": {"dims": [1, 1]},
+                    "max": {"dims": [4096, 4096]},
+                    "format": "ND"
+                },
+                "data_type": {
+                    "data_type_type": ["FORMAT_FLOAT16"]
+                }
+            }
+        ],
+        "outputs": [
+            {
+                "name": "z",
+                "shape": {
+                    "min": {"dims": [1, 1]},
+                    "max": {"dims": [4096, 4096]},
+                    "format": "ND"
+                },
+                "data_type": {
+                    "data_type_type": ["FORMAT_FLOAT16"]
+                }
+            }
+        ],
+        "properties": [],
+        "supported_api": ["ACL", "GE", "MSPROF"],
+        "tiling": {
+            "tiling_name": "AddCustomTiling",
+            "tiling_library_path": "libtiling_add_custom.so"
+        }
+    }
+}
