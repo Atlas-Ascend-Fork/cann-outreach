@@ -1,0 +1,162 @@
+{
+    "api_version": "Ge graph version: 2.0.1",
+    "op_def": {
+        "name": "AddCustom",
+        "description": "对两个张量执行逐元素加法 z = x + y，x、y、z 均为 2 维 [N2, N1] float16 ND 张量",
+        "origin_version": "AddCustom 1.0",
+        "support_arch": [
+            "Ascend910B"
+        ],
+        "original_vesion": "",
+        "redescribe": {
+            "name": "",
+            "description": ""
+        },
+        "input": [
+            {
+                "name": "x",
+                "param_type": {
+                    "type_type": "TYPE_TENSOR"
+                },
+                "format": [
+                    "ND"
+                ],
+                "dtype": [
+                    "FLOAT16"
+                ],
+                "shape": {
+                    "dim_type": "DIM_LIST",
+                    "dim": [
+                        {
+                            "value": 0,
+                            "is_neg": false
+                        },
+                        {
+                            "value": 0,
+                            "is_neg": false
+                        }
+                    ]
+                },
+                "memory_type": {
+                    "memory_type_type": "MEMORY_GPU"
+                },
+                "const": false,
+                "optional": false
+            },
+            {
+                "name": "y",
+                "param_type": {
+                    "type_type": "TYPE_TENSOR"
+                },
+                "format": [
+                    "ND"
+                ],
+                "dtype": [
+                    "FLOAT16"
+                ],
+                "shape": {
+                    "dim_type": "DIM_LIST",
+                    "dim": [
+                        {
+                            "value": 0,
+                            "is_neg": false
+                        },
+                        {
+                            "value": 0,
+                            "is_neg": false
+                        }
+                    ]
+                },
+                "memory_type": {
+                    "memory_type_type": "MEMORY_GPU"
+                },
+                "const": false,
+                "optional": false
+            }
+        ],
+        "output": [
+            {
+                "name": "z",
+                "param_type": {
+                    "type_type": "TYPE_TENSOR"
+                },
+                "format": [
+                    "ND"
+                ],
+                "dtype": [
+                    "FLOAT16"
+                ],
+                "shape": {
+                    "dim_type": "DIM_LIST",
+                    "dim": [
+                        {
+                            "value": 0,
+                            "is_neg": false
+                        },
+                        {
+                            "value": 0,
+                            "is_neg": false
+                        }
+                    ]
+                },
+                "memory_type": {
+                    "memory_type_type": "MEMORY_GPU"
+                },
+                "const": false,
+                "optional": false
+            }
+        ],
+        "op_dynamic": {
+            "support_dynamic": true,
+            "support_dynamic_shape": true,
+            "support_dynamic_dtype": false,
+            "support_dynamic_format": false
+        },
+        "infer": [
+            {
+                "name": "z_shape_infer",
+                "func_type": "FUNC_CUSTOM",
+                "custom_func": "z_shape_infer",
+                "params": [
+                    {
+                        "name": "x_shape",
+                        "type": "PARAM_INPUTSHAPE",
+                        "input": 0
+                    }
+                ]
+            }
+        ],
+        "tiling": {
+            "tiling_func": {
+                "custom_tiling_func": "TilingAddCustomFunc",
+                "src_path": "add_custom.cc"
+            },
+            "tiling_entry_name": "TilingAddCustomFunc",
+            "tiling_src_path": "add_custom.cc",
+            "input_tensor_list": [
+                "x"
+            ],
+            "output_tensor_list": [
+                "z"
+            ],
+            "tile_msg": "TilingAddCustom",
+            "support_arch": [
+                "Ascend910B"
+            ],
+            "extra_tiling_files": [
+                "add_custom_tiling.h"
+            ],
+            "custom_tiling_header": "add_custom_tiling.h",
+            "need_check_tiling_key": false,
+            "need_jit": false
+        },
+        "kernel": {
+            "kernel_class": {
+                "kernel_func_name": "add_custom",
+                "kernel_src_path": "../op_kernel/add_custom.cpp",
+                "kernel_name": "AddCustom",
+                "block_dim": "blockDim"
+            }
+        }
+    }
+}
