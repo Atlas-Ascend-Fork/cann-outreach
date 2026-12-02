@@ -1,0 +1,62 @@
+{
+    "apiVersion": "1.0.0",
+    "operator": {
+        "name": "AddCustom",
+        "data_type": "VECTOR",
+        "op_version": "1.0.0",
+        "original_name": "AddCustom",
+        "inputs": [
+            {
+                "name": "x",
+                "shape": {
+                    "dim": [
+                        {"dim": 0, "value": "N2"},
+                        {"dim": 1, "value": "N1"}
+                    ]
+                },
+                "data_type": "half",
+                "format": "ND"
+            },
+            {
+                "name": "y",
+                "shape": {
+                    "dim": [
+                        {"dim": 0, "value": "N2"},
+                        {"dim": 1, "value": "N1"}
+                    ]
+                },
+                "data_type": "half",
+                "format": "ND"
+            }
+        ],
+        "outputs": [
+            {
+                "name": "z",
+                "shape": {
+                    "dim": [
+                        {"dim": 0, "value": "N2"},
+                        {"dim": 1, "value": "N1"}
+                    ]
+                },
+                "data_type": "half",
+                "format": "ND"
+            }
+        ],
+        "impl": {
+            "selection": [
+                {
+                    "direct": "DEFAULT",
+                    "kernel": {
+                        "select": [
+                            {"device": [1], "file": "libadd_custom_opkernel.so"}
+                        ],
+                        "aicore": [0],
+                        "core_num": "auto",
+                        "tiling": "auto",
+                        "tiling_file": "libadd_custom_tiling.so"
+                    }
+                }
+            ]
+        }
+    }
+}
