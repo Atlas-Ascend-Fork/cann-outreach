@@ -1,0 +1,52 @@
+{
+  "name": "add_custom",
+  "description": "Element-wise addition of two 2-D float16 tensors: z = x + y. x, y, z are all [N2, N1] in ND format.",
+  "type": "op",
+  "vendor": "Ascend",
+  "domain": "math",
+  "inputs": [
+    {
+      "name": "x",
+      "type": "tensor",
+      "dtype": "float16",
+      "dims": ["N2", "N1"],
+      "format": "ND",
+      "optional": false
+    },
+    {
+      "name": "y",
+      "type": "tensor",
+      "dtype": "float16",
+      "dims": ["N2", "N1"],
+      "format": "ND",
+      "optional": false
+    }
+  ],
+  "outputs": [
+    {
+      "name": "z",
+      "type": "tensor",
+      "dtype": "float16",
+      "dims": ["N2", "N1"],
+      "format": "ND",
+      "optional": false
+    }
+  ],
+  "constraints": [
+    {
+      "type": "same_shape",
+      "tensors": ["x", "y", "z"]
+    },
+    {
+      "type": "same_dtype",
+      "tensors": ["x", "y", "z"]
+    }
+  ],
+  "kernel": {
+    "name": "add_custom",
+    "tiling": "add_custom_tiling",
+    "inputs": ["x", "y"],
+    "outputs": ["z"],
+    "extra": ["tiling"]
+  }
+}
