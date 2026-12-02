@@ -1,0 +1,62 @@
+[
+    {
+        "case_name": "Test_Gcd123_Broadcast_001",
+        "op": "gcd123",
+        "input_desc": [
+            {
+                "name": "self",
+                "format": ["ND"],
+                "type": ["float16"],
+                "shape": [2, 1, 4, 8],
+                "data_distribute": ["uniform"],
+                "value_range": [[1.0, 64.0]]
+            },
+            {
+                "name": "other",
+                "format": ["ND"],
+                "type": ["float16"],
+                "shape": [2, 3, 4, 8],
+                "data_distribute": ["uniform"],
+                "value_range": [[1.0, 64.0]]
+            }
+        ],
+        "output_desc": [
+            {
+                "name": "out",
+                "format": ["ND"],
+                "type": ["float16"],
+                "shape": [2, 3, 4, 8]
+            }
+        ]
+    },
+    {
+        "case_name": "Test_Gcd123_SameShape_002",
+        "op": "gcd123",
+        "input_desc": [
+            {
+                "name": "self",
+                "format": ["ND"],
+                "type": ["float16"],
+                "shape": [4, 2, 8, 16],
+                "data_distribute": ["uniform"],
+                "value_range": [[1.0, 64.0]]
+            },
+            {
+                "name": "other",
+                "format": ["ND"],
+                "type": ["float16"],
+                "shape": [4, 2, 8, 16],
+                "data_distribute": ["uniform"],
+                "value_range": [[1.0, 64.0]]
+            }
+        ],
+        "output_desc": [
+            {
+                "name": "out",
+                "format": ["ND"],
+                "type": ["float16"],
+                "shape": [4, 2, 8, 16]
+            }
+        ]
+    }
+]
