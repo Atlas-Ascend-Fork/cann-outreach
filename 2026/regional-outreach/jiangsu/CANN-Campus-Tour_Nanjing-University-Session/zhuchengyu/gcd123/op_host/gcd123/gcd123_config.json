@@ -1,0 +1,41 @@
+{
+    "op": {
+        "name": "Gcd123",
+        "kernel_name": "gcd123",
+        "version": "1.0.0",
+        "vendor": "Ascend",
+        "ai_core_type": "AscendC",
+        "description": "Element-wise Greatest Common Divisor (GCD) for float16 4D [N4,N3,N2,N1] tensors with NumPy-style broadcast between self and other.",
+        "data_type": "float16",
+        "format": "ND",
+        "inputs": [
+            {
+                "name": "self",
+                "data_type": "float16",
+                "format": "ND",
+                "dims": 4
+            },
+            {
+                "name": "other",
+                "data_type": "float16",
+                "format": "ND",
+                "dims": 4
+            }
+        ],
+        "outputs": [
+            {
+                "name": "out",
+                "data_type": "float16",
+                "format": "ND",
+                "dims": 4
+            }
+        ],
+        "broadcast": true,
+        "tiling": {
+            "file": "gcd123_tiling.cpp",
+            "header": "gcd123_tiling.h",
+            "data_struct": "gcd123::Gcd123TilingData",
+            "register_macro": "REGISTER_TILING_FUNCTOR(\"AscendC\", \"Gcd123\", ge::Gcd123GenerateTiling)"
+        }
+    }
+}
