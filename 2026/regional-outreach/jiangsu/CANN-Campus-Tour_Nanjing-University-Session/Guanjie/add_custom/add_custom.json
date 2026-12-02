@@ -1,0 +1,35 @@
+{
+  "op_name": "add_custom",
+  "op_type": "ascendc",
+  "version": "1.0",
+  "description": "Element-wise addition z = x + y on 2-D float16 tensors (ND format).",
+  "formula": "z = x + y",
+  "inputs": [
+    {
+      "name": "x",
+      "data_type": ["float16"],
+      "format": ["ND"],
+      "dims": 2
+    },
+    {
+      "name": "y",
+      "data_type": ["float16"],
+      "format": ["ND"],
+      "dims": 2
+    }
+  ],
+  "outputs": [
+    {
+      "name": "z",
+      "data_type": ["float16"],
+      "format": ["ND"],
+      "dims": 2
+    }
+  ],
+  "kernel": {
+    "entry": "AddCustom",
+    "source": "Kernels/add_custom/add_custom.cpp",
+    "tiling": "Kernels/add_custom/add_custom_tiling.cpp",
+    "tiling_header": "Kernels/add_custom/add_custom_tiling.h"
+  }
+}
