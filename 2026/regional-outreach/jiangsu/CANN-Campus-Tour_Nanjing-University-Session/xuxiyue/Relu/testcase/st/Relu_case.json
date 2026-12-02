@@ -1,0 +1,25 @@
+[
+    {
+        "op_type": "Relu",
+        "soc_version": "Ascend910B3",
+        "run_mode": "dynamic",
+        "device_id": 0,
+        "input": [
+            {
+                "name": "x",
+                "shape": [2, 4, 8, 16],
+                "dtype": "float16",
+                "format": "ND"
+            }
+        ],
+        "output": [
+            {
+                "name": "y",
+                "shape": [2, 4, 8, 16],
+                "dtype": "float16",
+                "format": "ND"
+            }
+        ],
+        "workspace_size": 0
+    }
+]
