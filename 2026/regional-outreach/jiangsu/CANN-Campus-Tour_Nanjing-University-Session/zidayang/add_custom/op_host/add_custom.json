@@ -1,0 +1,81 @@
+{
+    "api_version": "2.0",
+    "op_name": "AddCustom",
+    "op_type": "AddCustom",
+    "description": "Element-wise addition of two tensors: z = x + y",
+    "domain": "Default",
+    "input": [
+        {
+            "name": "x",
+            "required": true,
+            "dtype": ["float16"],
+            "format": ["ND"],
+            "shape": {
+                "dim_count": 2
+            }
+        },
+        {
+            "name": "y",
+            "required": true,
+            "dtype": ["float16"],
+            "format": ["ND"],
+            "shape": {
+                "dim_count": 2
+            }
+        }
+    ],
+    "output": [
+        {
+            "name": "z",
+            "required": true,
+            "dtype": ["float16"],
+            "format": ["ND"],
+            "shape": {
+                "dim_count": 2
+            }
+        }
+    ],
+    "constraints": [
+        {
+            "name": "shape_equal_x",
+            "type": "TENSOR_SHAPE_EQUAL",
+            "value": [
+                { "x": "z" }
+            ]
+        },
+        {
+            "name": "shape_equal_y",
+            "type": "TENSOR_SHAPE_EQUAL",
+            "value": [
+                { "y": "z" }
+            ]
+        },
+        {
+            "name": "dtype_equal_x",
+            "type": "TENSOR_DTYPE_EQUAL",
+            "value": [
+                { "x": "z" }
+            ]
+        },
+        {
+            "name": "dtype_equal_y",
+            "type": "TENSOR_DTYPE_EQUAL",
+            "value": [
+                { "y": "z" }
+            ]
+        }
+    ],
+    "op_def_version": {
+        "version": "1.0.0"
+    },
+    "storage_type": "DEVICE",
+    "kernel": {
+        "select": {
+            "default": "ascendc"
+        },
+        "ascendc": {
+            "file": "add_custom.asc",
+            "entry": "add_custom"
+        }
+    }
+}
