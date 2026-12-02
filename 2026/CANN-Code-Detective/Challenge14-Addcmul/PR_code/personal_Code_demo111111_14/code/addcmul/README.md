@@ -1,0 +1,9 @@
+# addcmul
+
+提交团队: 个人开发者
+提交者: Code_demo111111
+
+
+## 算子实现介绍
+
+tiling 负责计算总元素数量、按 32B 对齐进行多核切分和 UB 切分，并把 value 属性写入 tiling；kernel 中 float32 直接执行 Mul→Muls→Add 计算，float16 先升为 float32 计算，再按 RINT 舍入回 float16；infershape 补充了广播形状推导。
