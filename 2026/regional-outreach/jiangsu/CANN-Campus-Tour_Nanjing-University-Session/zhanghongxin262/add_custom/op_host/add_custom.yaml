@@ -1,0 +1,19 @@
+# =============================================================================
+# add_custom 算子实现配置
+#
+# 将算子原型 (add_custom.json) 绑定到 Ascend C 内核实现与 tiling 数据：
+#  - source_path:        Ascend C 内核源文件（相对本文件）
+#  - tiling_key:         Tiling 数据 key，需与 add_custom_tiling.h 中
+#                        TILING_KEY_DEF 一致
+#  - extra_include_path: 内核编译时的额外头文件搜索路径（tiling 头文件所在目录）
+# =============================================================================
+api_version: "8.0.0"
+op_impl:
+  - operator_name: AddCustom
+    operator_type: custom
+    ascendc_imp:
+      - chip: Ascend910B
+        source_path: ../op_kernel/add_custom.asc
+        tiling_key: AddCustom
+        extra_include_path:
+          - ../op_host

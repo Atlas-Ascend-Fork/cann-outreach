@@ -1,0 +1,68 @@
+{
+    "api_version": "8.0.0",
+    "op": {
+        "name": "AddCustom",
+        "origin_type": "original",
+        "original_name": "AddCustom",
+        "description": "Element-wise addition of two float16 tensors: z = x + y",
+        "data_type": "common",
+        "input": [
+            {
+                "name": "x",
+                "format": "ND",
+                "dtype": [
+                    "float16"
+                ],
+                "const": false,
+                "required": true,
+                "shape": {
+                    "dim": [
+                        "N2",
+                        "N1"
+                    ]
+                },
+                "memory_space": "device"
+            },
+            {
+                "name": "y",
+                "format": "ND",
+                "dtype": [
+                    "float16"
+                ],
+                "const": false,
+                "required": true,
+                "shape": {
+                    "dim": [
+                        "N2",
+                        "N1"
+                    ]
+                },
+                "memory_space": "device"
+            }
+        ],
+        "output": [
+            {
+                "name": "z",
+                "format": "ND",
+                "dtype": [
+                    "float16"
+                ],
+                "const": false,
+                "required": true,
+                "shape": {
+                    "dim": [
+                        "N2",
+                        "N1"
+                    ]
+                },
+                "memory_space": "device"
+            }
+        ],
+        "attributes": [],
+        "supported_api_mount": [
+            "ge",
+            "msop"
+        ],
+        "constraints": "x and y must have the identical 2-D shape [N2, N1]; z shape equals x shape"
+    }
+}

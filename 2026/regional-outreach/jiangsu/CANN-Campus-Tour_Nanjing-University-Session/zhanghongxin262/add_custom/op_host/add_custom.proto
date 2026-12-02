@@ -1,0 +1,26 @@
+// =============================================================================
+// add_custom 算子 Tiling 数据结构定义 (protobuf)
+//
+// 由 CMake 在构建时调用 protoc 生成 add_custom_tiling.pb.h / .pb.cc，
+// 并通过 add_custom_tiling.h 中的 TILING_DATA_DEF 宏生成访问接口。
+// 该结构在 Host 侧填充、序列化后随任务下发给 Kernel 侧反序列化使用。
+// =============================================================================
+syntax = "proto3";
+
+import "tiling_base.proto";
+
+message AddCustomTilingData {
+    option (tiling_base.tiling_data) = true;
+
+    // 本算子被调度到的 AICore 数量
+    uint32 blockDim = 1;
+
+    // 输入张量总元素数 = N2 * N1
+    uint32 totalLength = 2;
+
+    // 每个 core 处理的元素数 = ceil(totalLength / blockDim)
+    uint32 coreLen = 3;
+
+    // 单次 MTE2 搬运的元素数（min(coreLen, MAX_TILE_SIZE)）
+    uint32 tileSize = 4;
+}
