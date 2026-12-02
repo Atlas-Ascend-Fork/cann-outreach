@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.19)
+project(add_custom LANGUAGES CXX)
+set(ASCEND_SOC_SERIES "ascend910b" CACHE STRING "Target AI processor series")
+set(vendor_name add_custom)
+find_package(ASC REQUIRED)
+npu_op_package(${vendor_name} TYPE RUN CONFIG INSTALL_PATH "${CMAKE_BINARY_DIR}/")
+add_subdirectory(op_host)
+add_subdirectory(op_kernel)
