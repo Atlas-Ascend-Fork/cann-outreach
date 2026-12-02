@@ -1,0 +1,2 @@
+add_ascendc_kernel(add_custom_kernel)
+ascendc_kernel_src(add_custom add_custom.cpp)
