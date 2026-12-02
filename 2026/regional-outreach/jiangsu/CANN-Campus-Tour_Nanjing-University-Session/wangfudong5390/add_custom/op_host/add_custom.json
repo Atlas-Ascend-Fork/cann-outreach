@@ -1,0 +1,65 @@
+{
+  "api_stage": "",
+  "op_name": "AddCustom",
+  "version": "1.0.0",
+  "types": [
+    "half"
+  ],
+  "supported_api_list": [
+    "TBE",
+    "AICPU"
+  ],
+  "op_types": {
+    "AICPU": {
+      "TBE": [
+        {
+          "name": "ascend910b",
+          "status": "supported"
+        }
+      ],
+      "AICPU": [
+        {
+          "name": "ascend910b",
+          "status": "supported"
+        }
+      ]
+    }
+  },
+  "op_definer": {},
+  "inputs": [
+    {
+      "name": "x",
+      "params_type": "REQUIRED",
+      "dtype": {
+        "float16": "supported"
+      },
+      "format": {
+        "ND": "supported"
+      }
+    },
+    {
+      "name": "y",
+      "params_type": "REQUIRED",
+      "dtype": {
+        "float16": "supported"
+      },
+      "format": {
+        "ND": "supported"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "z",
+      "params_type": "REQUIRED",
+      "dtype": {
+        "float16": "supported"
+      },
+      "format": {
+        "ND": "supported"
+      }
+    }
+  ],
+  "infer_shape": [],
+  "infer_dtype": []
+}
