@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.19)
+project(Relu LANGUAGES C CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(ASCEND_COMPUTE_UNIT ascend910b CACHE STRING "Registered SoC for this operator")
+if(NOT ASCEND_COMPUTE_UNIT STREQUAL "ascend910b")
+    message(FATAL_ERROR "This operator is registered for ascend910b.")
+endif()
+
+set(vendor_name camp_relu)
+set(package_name ${vendor_name})
+find_package(ASC REQUIRED HINTS "${ASCEND_CANN_PACKAGE_PATH}/compiler/tikcpp/ascendc_kernel_cmake")
+npu_op_package(${package_name} TYPE RUN CONFIG INSTALL_PATH "${CMAKE_BINARY_DIR}")
+add_subdirectory(op_host)
+add_subdirectory(op_kernel)
