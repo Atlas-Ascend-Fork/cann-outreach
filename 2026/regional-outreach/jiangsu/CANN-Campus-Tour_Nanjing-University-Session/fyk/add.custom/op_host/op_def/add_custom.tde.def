@@ -1,0 +1,41 @@
+# ------------------------------------------------------------------------------
+# add_custom 算子定义文件 (Text Definition Extension, .tde.def)
+#
+# 算子功能 : z = x + y，对两个同形状张量做逐元素加法
+# 输入 / 输出形状 : 2 维 [N2, N1]（两个维度均支持动态）
+# 数据类型  : float16
+# 数据格式  : ND
+# 支持后端  : AI Core (Ascend C)
+#
+# 说明:
+#   - .shape() 中 -1 表示该维度为动态，运行时确定。
+#   - 输入 x、y 与输出 z 形状、dtype、format 保持一致，满足逐元素运算约束。
+# ------------------------------------------------------------------------------
+
+OP_DEF(add_custom) {
+    .name("AddCustom")
+    .version("1.0")
+    .domain("Default")
+    .input("x") {
+        .shape({-1, -1})
+        .dtype(ge.DT_FLOAT16)
+        .format(ge.FORMAT_ND)
+        .origin_name("x")
+    }
+    .input("y") {
+        .shape({-1, -1})
+        .dtype(ge.DT_FLOAT16)
+        .format(ge.FORMAT_ND)
+        .origin_name("y")
+    }
+    .output("z") {
+        .shape({-1, -1})
+        .dtype(ge.DT_FLOAT16)
+        .format(ge.FORMAT_ND)
+        .origin_name("z")
+    }
+    .origin_type(ge.OPTYPE_CUSTOM)
+    .type(ge.OPTYPE_COMPUTE)
+    .support_api(ge.AICPU)
+    .support_list(ge.AICORE)
+}
