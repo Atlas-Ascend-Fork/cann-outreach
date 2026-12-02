@@ -1,0 +1,19 @@
+{
+  "api_version": "1.0.0",
+  "operator": {
+    "name": "Atanh",
+    "description": "Atanh operator: y = atanh(x) = 0.5 * (ln(1+x) - ln(1-x)), 4D ND float16",
+    "original": {
+      "type": "cpp",
+      "dir": "op_def"
+    },
+    "kernel": {
+      "type": "ascendc",
+      "dir": "op_kernel"
+    },
+    "tiling": {
+      "type": "cpp",
+      "dir": "op_host"
+    }
+  }
+}
