@@ -1,0 +1,62 @@
+# =============================================================================
+# add_custom.tikg
+# CANN 8 operator definition for the custom operator `add_custom`.
+#
+#   Semantics : z = x + y   (element-wise addition)
+#   Tensors   : x, y, z  -> 2-D [N2, N1], data type float16, format ND
+#
+# This file is the single source of truth for the operator meta-data
+# (inputs / outputs / data types / formats / shapes) and the references to the
+# host tiling library + function and the device kernel. The CANN build system
+# reads this file to register and package the operator.
+# =============================================================================
+
+name: add_custom
+description: "Element-wise addition operator: z = x + y"
+version: "1.0"
+# Target Ascend AI core family (Ascend C kernel, vectorised).
+architecture: ascend910b
+
+# ---------------------------------------------------------------------------
+# Inputs
+# ---------------------------------------------------------------------------
+inputs:
+  - name: x
+    data_type: [float16]
+    format: [ND]
+    shape:
+      - [N2, N1]          # 2-D, e.g. [4, 256]
+  - name: y
+    data_type: [float16]
+    format: [ND]
+    shape:
+      - [N2, N1]
+
+# ---------------------------------------------------------------------------
+# Outputs
+# ---------------------------------------------------------------------------
+outputs:
+  - name: z
+    data_type: [float16]
+    format: [ND]
+    shape:
+      - [N2, N1]
+
+# ---------------------------------------------------------------------------
+# Host tiling (built from op_host/)
+#   library  -> libadd_custom_tiling  (STATIC, see op_host/CMakeLists.txt)
+#   function -> ge::AddCustomTiling
+# ---------------------------------------------------------------------------
+tiling:
+  library: add_custom_tiling
+  function: AddCustomTiling
+
+# ---------------------------------------------------------------------------
+# Device kernel (built from op_kernel/)
+# ---------------------------------------------------------------------------
+kernel:
+  name: add_custom
+  language: ascendc
+  src: op_kernel/add_custom.cpp
+  dtype: float16
+  format: ND
