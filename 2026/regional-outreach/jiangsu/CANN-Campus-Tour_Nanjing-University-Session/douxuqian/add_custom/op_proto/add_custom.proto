@@ -1,0 +1,18 @@
+syntax = "proto2";
+
+import "proto/proto_common.proto";
+import "proto/framework/framework_common.proto";
+
+// 张量顺序约定: 先输入(x, y)后输出(z)
+message AddCustomProto {
+  repeated TensorDescription x = 1 [type = "float16", format = "ND"];
+  repeated TensorDescription y = 2 [type = "float16", format = "ND"];
+  repeated TensorDescription z = 3 [type = "float16", format = "ND"];
+}
+
+message AddCustomOpDef {
+  option (cc_capi_names) = "GeAddCustom";
+  option (tf_op) = "AddCustom";
+  option (nnadapter_op) = "AddCustom";
+  option (support_list) = "AICore";
+}
