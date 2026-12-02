@@ -1,0 +1,66 @@
+{
+  "op": [
+    {
+      "name": "add_custom",
+      "api": [
+        {
+          "adapter": [
+            {
+              "adapter": "add_custom",
+              "inputs": ["x", "y"],
+              "outputs": ["z"],
+              "tensors": [
+                {
+                  "name": "x",
+                  "data": [
+                    {
+                      "format": "ND",
+                      "type": "float16",
+                      "dims": ["?N2", "?N1"]
+                    }
+                  ]
+                },
+                {
+                  "name": "y",
+                  "data": [
+                    {
+                      "format": "ND",
+                      "type": "float16",
+                      "dims": ["?N2", "?N1"]
+                    }
+                  ]
+                },
+                {
+                  "name": "z",
+                  "data": [
+                    {
+                      "format": "ND",
+                      "type": "float16",
+                      "dims": ["?N2", "?N1"]
+                    }
+                  ]
+                }
+              ],
+              "tiling": {
+                "adapter": "Tiling",
+                "api_version": 2,
+                "type": "C++",
+                "func": "AddCustomTiling",
+                "data": [
+                  { "name": "totalSize", "dims": [] },
+                  { "name": "blockNum", "dims": [] }
+                ]
+              },
+              "kernel": {
+                "adapter": "add_custom",
+                "api_version": 2,
+                "type": "C++",
+                "file": "add_custom_kernel.cpp"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
