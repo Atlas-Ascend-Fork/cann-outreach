@@ -1,0 +1,28 @@
+[
+  {
+    "op": "Gcd123",
+    "input_desc": [
+      {
+        "name": "self",
+        "param_type": "required",
+        "format": ["ND"],
+        "type": ["float16"]
+      },
+      {
+        "name": "other",
+        "param_type": "required",
+        "format": ["ND"],
+        "type": ["float16"]
+      }
+    ],
+    "output_desc": [
+      {
+        "name": "out",
+        "param_type": "required",
+        "format": ["ND"],
+        "type": ["float16"]
+      }
+    ],
+    "attr_desc": []
+  }
+]
