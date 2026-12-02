@@ -1,0 +1,94 @@
+[
+    {
+        "case_name": "Test_Atanh_001",
+        "op": "Atanh",
+        "input_desc": [
+            {
+                "name": "x",
+                "format": ["ND"],
+                "type": ["float16"],
+                "shape": [2, 3, 4, 5],
+                "data_distribute": ["uniform"],
+                "value_range": [[-0.95, 0.95]]
+            }
+        ],
+        "output_desc": [
+            {
+                "name": "y",
+                "format": ["ND"],
+                "type": ["float16"],
+                "shape": [2, 3, 4, 5]
+            }
+        ],
+        "attr_desc": []
+    },
+    {
+        "case_name": "Test_Atanh_002",
+        "op": "Atanh",
+        "input_desc": [
+            {
+                "name": "x",
+                "format": ["ND"],
+                "type": ["float16"],
+                "shape": [1, 8, 16, 32],
+                "data_distribute": ["uniform"],
+                "value_range": [[-0.99, 0.99]]
+            }
+        ],
+        "output_desc": [
+            {
+                "name": "y",
+                "format": ["ND"],
+                "type": ["float16"],
+                "shape": [1, 8, 16, 32]
+            }
+        ],
+        "attr_desc": []
+    },
+    {
+        "case_name": "Test_Atanh_003",
+        "op": "Atanh",
+        "input_desc": [
+            {
+                "name": "x",
+                "format": ["ND"],
+                "type": ["float16"],
+                "shape": [8, 16, 32, 64],
+                "data_distribute": ["uniform"],
+                "value_range": [[-0.9, 0.9]]
+            }
+        ],
+        "output_desc": [
+            {
+                "name": "y",
+                "format": ["ND"],
+                "type": ["float16"],
+                "shape": [8, 16, 32, 64]
+            }
+        ],
+        "attr_desc": []
+    },
+    {
+        "case_name": "Test_Atanh_004",
+        "op": "Atanh",
+        "input_desc": [
+            {
+                "name": "x",
+                "format": ["ND"],
+                "type": ["float16"],
+                "shape": [1, 1, 16, 1024],
+                "data_distribute": ["uniform"],
+                "value_range": [[-0.5, 0.5]]
+            }
+        ],
+        "output_desc": [
+            {
+                "name": "y",
+                "format": ["ND"],
+                "type": ["float16"],
+                "shape": [1, 1, 16, 1024]
+            }
+        ],
+        "attr_desc": []
+    }
+]
