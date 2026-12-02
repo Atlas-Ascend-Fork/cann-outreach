@@ -1,0 +1,114 @@
+[
+    {
+        "case_name": "Test_Gcd123_SameShape_001",
+        "op": "Gcd123",
+        "input_desc": [
+            {
+                "format": [
+                    "ND"
+                ],
+                "type": [
+                    "float16"
+                ],
+                "shape": [2, 2, 4, 5],
+                "data_distribute": [
+                    "uniform"
+                ],
+                "value_range": [
+                    [
+                        1,
+                        16
+                    ]
+                ],
+                "name": "self"
+            },
+            {
+                "format": [
+                    "ND"
+                ],
+                "type": [
+                    "float16"
+                ],
+                "shape": [2, 2, 4, 5],
+                "data_distribute": [
+                    "uniform"
+                ],
+                "value_range": [
+                    [
+                        1,
+                        16
+                    ]
+                ],
+                "name": "other"
+            }
+        ],
+        "output_desc": [
+            {
+                "format": [
+                    "ND"
+                ],
+                "type": [
+                    "float16"
+                ],
+                "shape": [2, 2, 4, 5],
+                "name": "out"
+            }
+        ]
+    },
+    {
+        "case_name": "Test_Gcd123_Broadcast_002",
+        "op": "Gcd123",
+        "input_desc": [
+            {
+                "format": [
+                    "ND"
+                ],
+                "type": [
+                    "float16"
+                ],
+                "shape": [2, 1, 4, 1],
+                "data_distribute": [
+                    "uniform"
+                ],
+                "value_range": [
+                    [
+                        1,
+                        16
+                    ]
+                ],
+                "name": "self"
+            },
+            {
+                "format": [
+                    "ND"
+                ],
+                "type": [
+                    "float16"
+                ],
+                "shape": [1, 3, 1, 5],
+                "data_distribute": [
+                    "uniform"
+                ],
+                "value_range": [
+                    [
+                        1,
+                        16
+                    ]
+                ],
+                "name": "other"
+            }
+        ],
+        "output_desc": [
+            {
+                "format": [
+                    "ND"
+                ],
+                "type": [
+                    "float16"
+                ],
+                "shape": [2, 3, 4, 5],
+                "name": "out"
+            }
+        ]
+    }
+]
