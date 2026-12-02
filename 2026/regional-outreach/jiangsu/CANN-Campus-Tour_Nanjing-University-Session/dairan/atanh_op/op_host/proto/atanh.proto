@@ -1,0 +1,17 @@
+syntax = "proto3";
+package ascendc;
+
+import "op_def.proto";
+
+option cc_generic_services = true;
+
+message Atanh {
+  option (fd.register_op) = {
+    name: "MyAtanh"
+    desc: "MyAtanh operator, y = atanh(x), element-wise inverse hyperbolic tangent"
+    support_api_versions: [api_version_2]
+    domain: "AscendC"
+  };
+  repeated float x = 1;
+  optional float y = 2;
+}
