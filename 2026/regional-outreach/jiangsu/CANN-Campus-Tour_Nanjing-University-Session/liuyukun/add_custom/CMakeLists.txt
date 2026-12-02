@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.19.0)
+project(add_custom)
+
+# 在加载 ASC 前配置构建目标（CACHE 默认值，可用 cmake -D 覆盖）
+# 注意：该值需与 op_host/add_custom.cpp 中 .AddConfig(...) 保持一致
+if(NOT DEFINED ASCEND_COMPUTE_UNIT)
+    set(ASCEND_SOC_SERIES "Ascend910B3" CACHE STRING "AI processor series")
+endif()
+set(vendor_name "customize" CACHE STRING "Operator package vendor")
+
+# 查找 CANN 软件包提供的 ASC CMake modules
+find_package(ASC REQUIRED)
+
+# 声明算子包
+npu_op_package(${vendor_name}
+    TYPE RUN                           # 编译产物形态：RUN/STATIC/SHARED
+    CONFIG
+        INSTALL_PATH ${CMAKE_BINARY_DIR}/
+)
+
+add_subdirectory(op_host)
+add_subdirectory(op_kernel)
