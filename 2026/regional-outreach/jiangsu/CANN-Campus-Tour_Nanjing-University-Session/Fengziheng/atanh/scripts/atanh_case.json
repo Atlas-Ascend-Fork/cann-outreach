@@ -1,0 +1,39 @@
+[
+    {
+        "case_name": "Test_Atanh_001",
+        "op": "Atanh",
+        "input_desc": [
+            {
+                "format": [
+                    "ND"
+                ],
+                "type": [
+                    "float16"
+                ],
+                "shape": [2, 4, 16, 8],
+                "data_distribute": [
+                    "uniform"
+                ],
+                "value_range": [
+                    [
+                        0.001,
+                        0.99
+                    ]
+                ],
+                "name": "x"
+            }
+        ],
+        "output_desc": [
+            {
+                "format": [
+                    "ND"
+                ],
+                "type": [
+                    "float16"
+                ],
+                "shape": [2, 4, 16, 8],
+                "name": "y"
+            }
+        ]
+    }
+]
