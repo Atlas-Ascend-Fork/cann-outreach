@@ -1,0 +1,38 @@
+# ---------------------------------------------------------------------------
+# add_custom operator - op-build configuration.
+#
+# Used by scripts/op_build.py (the auxiliary build path that delegates to the
+# CANN op-build tool). The CMake build (./build.sh) does not require this file.
+#
+# Fields may need to be adjusted to match your CANN release.
+# ---------------------------------------------------------------------------
+
+build_options:
+  # Root directory of the operator project (relative to this file's parent).
+  op_path: ".."
+
+  # Where build outputs are written.
+  build_path: "build"
+
+  # Operator name.
+  op_name: "add_custom"
+
+  # Operator implementation language.
+  op_type:
+    op_origin: "ascendc"
+
+  # Build the Ascend C kernel.
+  build_for_ascendc: true
+
+  # Disable the tiling-data size / register checks during development if
+  # needed (keep false for a strict build).
+  disable_check_tiling_data_size: false
+  disable_check_register: false
+
+  # Extra compiler / linker flags (optional).
+  cflags: ""
+  ccflags: ""
+  ldflags: ""
+
+  # IR generation (optional).
+  enable_ir: 0
