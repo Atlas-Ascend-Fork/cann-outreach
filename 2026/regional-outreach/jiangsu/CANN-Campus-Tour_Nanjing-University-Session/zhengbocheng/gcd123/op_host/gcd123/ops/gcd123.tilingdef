@@ -1,0 +1,9 @@
+{
+    "opName": "Gcd123",
+    "hostTiling": "libcust_opapi.so",
+    "tilingFuncName": "Gcd123TilingFunc",
+    "supportList": [
+        "Ascend910",
+        "Ascend310"
+    ]
+}
