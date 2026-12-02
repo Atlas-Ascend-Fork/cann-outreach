@@ -1,0 +1,57 @@
+# ===========================================================================
+# InplaceRsqrt operator definition (CANN op_def).
+#
+# NOTE: the exact op_def schema is CANN-version specific. This file captures
+# the operator's semantic contract (name, dtype, format, in-place in/out).
+# Validate the field set against your target CANN release before registering
+# the operator with the graph engine / ATC.
+# ===========================================================================
+api_version: "2.0"
+
+name: InplaceRsqrt
+lower_name: inplace_rsqrt
+
+# Supported data type and format.
+data_type:
+  - FP16
+format:
+  - ND
+
+# Element-wise, single-tensor, in-place operator.
+op_isolated: false
+
+# In-place: the output aliases the input tensor (no separate output buffer).
+inputs:
+  - name: self
+    format:
+      - ND
+    dtype:
+      - FP16
+    optional: 0
+    memory:
+      - HBM
+outputs:
+  - name: self
+    format:
+      - ND
+    dtype:
+      - FP16
+    memory:
+      - HBM
+    # The output is the same GM region as input "self"; the kernel overwrites
+    # it. Declared as in-place so the graph engine reuses the input tensor.
+    in_place: true
+    in_place_input: 0
+
+# Simple element-wise cost model: proportional to the number of elements.
+cost_model:
+  - name: InplaceRsqrt
+    cost:
+      - weight: 1
+        formula: "self.shape[0] * self.shape[1] * self.shape[2] * self.shape[3]"
+
+# Kernel binding. The C symbol name must match the extern "C" __aicore__
+# entry in op_kernel/inplace_rsqrt.cpp.
+kernel:
+  - name: InplaceRsqrt
+    type: ASCENDC
