@@ -1,0 +1,32 @@
+/**
+ * @file    add_custom.tiling
+ * @brief   add_custom 算子 Tiling 数据结构定义
+ *
+ * 该结构体在 Host 侧 Tiling 函数中填充，随 Tiling 数据一起下发到 Device 侧，
+ * Kernel 侧通过 TilingData 反序列化后按字段读取。
+ * 结构体必须为纯 POD 布局（Host/Device 内存布局一致）。
+ */
+#ifndef ADD_CUSTOM_TILING_H
+#define ADD_CUSTOM_TILING_H
+
+#include <cstdint>
+
+#include "tiling/tiling_base.h"
+
+namespace optiling {
+/**
+ * @brief add_custom 算子 Tiling 数据
+ *
+ * 切分策略：全部 AI Core 参与，每个 Core 负责一段连续元素区间，
+ * 区间内部按 tileLength 分块循环执行 CopyIn -> Add -> CopyOut。
+ */
+struct AddCustomTilingData : public optiling::BaseTilingData {
+  int32_t totalSize = 0;   // 输入张量总元素个数
+  int32_t blockNum = 0;    // 参与计算的 AI Core 数量
+  int32_t baseLength = 0;  // 每个 AI Core 至少处理的元素个数
+  int32_t extraNum = 0;    // 前 extraNum 个 AI Core 额外多处理 1 个元素
+  int32_t tileLength = 0;  // 单次搬运/计算的最大元素个数
+};
+}  // namespace optiling
+
+#endif  // ADD_CUSTOM_TILING_H

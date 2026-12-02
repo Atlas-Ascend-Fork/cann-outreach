@@ -1,0 +1,41 @@
+{
+  "api_version": "2.0",
+  "op": {
+    "name": "AddCustom",
+    "data_type": "float16",
+    "dt_spec": [
+      {
+        "name": "x",
+        "format": "ND",
+        "required": true,
+        "data_type": [
+          "float16"
+        ],
+        "layout": "ND"
+      },
+      {
+        "name": "y",
+        "format": "ND",
+        "required": true,
+        "data_type": [
+          "float16"
+        ],
+        "layout": "ND"
+      },
+      {
+        "name": "z",
+        "format": "ND",
+        "required": true,
+        "data_type": [
+          "float16"
+        ],
+        "layout": "ND",
+        "param_type": "output"
+      }
+    ],
+    "op_type": "CUSTOM",
+    "compiler": [
+      "NPU"
+    ]
+  }
+}
