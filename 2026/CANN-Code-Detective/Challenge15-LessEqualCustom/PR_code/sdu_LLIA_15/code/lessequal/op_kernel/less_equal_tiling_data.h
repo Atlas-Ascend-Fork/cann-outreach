@@ -1,0 +1,13 @@
+/*!
+ * \file less_equal_tiling_data.h
+ * \brief tiling data struct
+ */
+
+#ifndef _LESS_EQUAL_TILING_DATA_H_
+#define _LESS_EQUAL_TILING_DATA_H_
+
+struct LessEqualTilingData {
+    int64_t totalLength; // 总元素数量
+    int64_t tileNum;     // 单核内分块数
+};
+#endif
