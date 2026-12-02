@@ -1,0 +1,84 @@
+{
+    "api_version": "1.0.0",
+    "operator": [
+        {
+            "name": "AddCustom",
+            "origin_name": "add_custom",
+            "description": "逐元素加法：z = x + y，2 维 [N2, N1]，float16，ND，x/y/z 同形状",
+            "supported_api": [
+                "GE",
+                "PYPI"
+            ],
+            "original_domain": "CUSTOM",
+            "input": [
+                {
+                    "name": "x",
+                    "required": true,
+                    "data_type": [
+                        "float16"
+                    ],
+                    "format": [
+                        "ND"
+                    ],
+                    "shape": [
+                        {
+                            "dim": 2,
+                            "value": [0, 0]
+                        }
+                    ]
+                },
+                {
+                    "name": "y",
+                    "required": true,
+                    "data_type": [
+                        "float16"
+                    ],
+                    "format": [
+                        "ND"
+                    ],
+                    "shape": [
+                        {
+                            "dim": 2,
+                            "value": [0, 0]
+                        }
+                    ]
+                }
+            ],
+            "output": [
+                {
+                    "name": "z",
+                    "data_type": [
+                        "float16"
+                    ],
+                    "format": [
+                        "ND"
+                    ],
+                    "shape": [
+                        {
+                            "dim": 2,
+                            "value": [0, 0]
+                        }
+                    ]
+                }
+            ],
+            "attributes": [],
+            "constraints": {
+                "same_shape": "x、y、z 必须具有相同的 2 维形状 [N2, N1]，且均为 float16 / ND"
+            },
+            "kernel": {
+                "ascendc": {
+                    "tiling": "./build/libtiling.so"
+                }
+            },
+            "impl": {
+                "selectors": [
+                    {
+                        "selector": "kernel_type == KernelType::KTYPE_KERNEL_AIC || kernel_type == KernelType::KTYPE_KERNEL_VEC",
+                        "name": "AscendC",
+                        "file_path": "./build/libkernel.so"
+                    }
+                ]
+            }
+        }
+    ]
+}
