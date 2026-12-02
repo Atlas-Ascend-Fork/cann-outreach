@@ -1,0 +1,29 @@
+/**
+ * @file add_custom.tiling
+ * AddCustom 算子 Tiling 数据结构定义。
+ *
+ * 说明：
+ *   本文件内容为完整 C++ 头文件。构建时 CMake 会将其直接复制为
+ *   build/generated/add_custom_tiling.h，供 host 侧（op_proto.cpp）与
+ *   kernel 侧（add_custom.cc）共同包含，从而保证 Tiling 布局在两端一致。
+ *
+ * Tiling 字段：
+ *   - blockSize     : 每个 block 处理的最大元素数（half），
+ *                     需与 op_kernel/add_custom.cc 中的 BLOCK_SIZE 一致
+ *   - blockCount    : 总 block 数 = ceil(totalElements / blockSize)
+ *   - totalElements : 输入张量元素总数（2D [N2, N1] 时为 N2 * N1），
+ *                     用于处理尾块（最后一块元素数可能不足 blockSize）
+ */
+#ifndef ADD_CUSTOM_TILING_H
+#define ADD_CUSTOM_TILING_H
+
+#include <cstdint>
+#include "tiling/tiling_base.h"
+
+struct AddCustomTiling : public Tiling::Tiling {
+    uint32_t blockSize;     // 每块最大元素数（half）
+    uint32_t blockCount;    // 总块数
+    uint32_t totalElements; // 元素总数
+};
+
+#endif  // ADD_CUSTOM_TILING_H
