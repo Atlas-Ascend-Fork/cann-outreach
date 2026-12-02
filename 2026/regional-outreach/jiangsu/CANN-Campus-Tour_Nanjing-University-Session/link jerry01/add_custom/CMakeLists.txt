@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.18)
+project(add_custom)
+set(CMAKE_CXX_STANDARD 17)
+include_directories(${CMAKE_CURRENT_SOURCE_DIR})
+add_library(add_custom SHARED op_host/add_custom.cpp op_kernel/add_custom.cpp)
