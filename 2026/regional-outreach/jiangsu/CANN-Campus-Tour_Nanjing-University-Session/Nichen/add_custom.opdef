@@ -1,0 +1,55 @@
+# ============================================================================
+# add_custom 算子定义（opdef）
+#
+# ⚠️ 模板：opdef DSL 的完整字段集随 CANN 版本变化。
+#    最稳妥做法：在本机 CANN 的 AscendC 自定义算子 sample 中，
+#    复制一个最接近的 opdef（如 add），把算子名/描述/输入输出替换为下方内容。
+#    或用 CANN 提供的 opdef 生成工具生成后再微调。
+# ============================================================================
+api_version: "2.0"
+
+operator {
+    name: "AddCustom"
+    desc: "Element-wise addition z = x + y; 2D [N2, N1], float16, ND"
+    version: "v1"
+    type: "AscendC"
+    origin: "user"
+
+    # 输入 0
+    input {
+        name: "x"
+        desc: "第一个输入张量，2D [N2, N1], float16, ND"
+        dtype: "DT_FLOAT16"
+        format: "FORMAT_ND"
+    }
+    # 输入 1
+    input {
+        name: "y"
+        desc: "第二个输入张量，2D [N2, N1], float16, ND"
+        dtype: "DT_FLOAT16"
+        format: "FORMAT_ND"
+    }
+    # 输出 0
+    output {
+        name: "z"
+        desc: "输出张量，2D [N2, N1], float16, ND"
+        dtype: "DT_FLOAT16"
+        format: "FORMAT_ND"
+    }
+
+    # 支持的数据类型
+    support_datatype {
+        dtypes: ["DT_FLOAT16"]
+    }
+
+    # tiling 文件（主机侧 tiling 编译产物）
+    tiling {
+        tiling_file: "add_custom_tiling.cpp"
+    }
+
+    # kernel 文件（设备侧）
+    kernel {
+        kernel_file: "add_custom.cpp"
+        entry: "add_custom"
+    }
+}
