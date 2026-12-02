@@ -1,0 +1,20 @@
+include_guard(GLOBAL)
+
+string(TOLOWER "${CMAKE_SYSTEM_PROCESSOR}" ASCEND_HOST_PROCESSOR)
+if(ASCEND_HOST_PROCESSOR MATCHES "^(aarch64|arm64)$")
+    set(ASCEND_HOST_ARCH aarch64)
+elseif(ASCEND_HOST_PROCESSOR MATCHES "^(x86_64|amd64)$")
+    set(ASCEND_HOST_ARCH x86_64)
+else()
+    message(FATAL_ERROR "Unsupported CANN host architecture: ${CMAKE_SYSTEM_PROCESSOR}")
+endif()
+
+set(ASCEND_HOST_ROOT "$ENV{ASCEND_HOME_PATH}/${ASCEND_HOST_ARCH}-linux")
+if(NOT IS_DIRECTORY "${ASCEND_HOST_ROOT}")
+    if(IS_DIRECTORY "$ENV{ASCEND_HOME_PATH}/include" AND
+       IS_DIRECTORY "$ENV{ASCEND_HOME_PATH}/pkg_inc")
+        set(ASCEND_HOST_ROOT "$ENV{ASCEND_HOME_PATH}")
+    else()
+        message(FATAL_ERROR "Cannot find CANN headers for ${ASCEND_HOST_ARCH} in $ENV{ASCEND_HOME_PATH}")
+    endif()
+endif()
