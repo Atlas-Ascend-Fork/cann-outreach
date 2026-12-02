@@ -1,0 +1,48 @@
+# ============================================================================
+# add_custom 算子定义文件（GE 算子定义 v2.0）
+#
+# 说明：
+#   - name 字段与 op_host/add_custom.cpp 中 Tiling 注册名一致；
+#   - kernel.func 与 op_kernel/add_custom_kernel.cpp 中的入口函数名一致；
+#   - 本算子仅支持 float16、ND 格式、2 维输入。
+# ============================================================================
+api_version: v2.0
+operator:
+  domain: HW
+  name: AddCustom
+  desc: Element-wise addition of two tensors, z = x + y (float16, ND, 2D)
+  version: 1.0
+  ppv1:
+    propagation:
+      # 形状推断：输出 z 与输入 x 形状一致，x 与 y 形状必须相同
+      infer_shape: |
+        xShape = input(0).shape
+        yShape = input(1).shape
+        assert(xShape == yShape, 'AddCustom: shape of input x and y must be identical')
+        return {'z': xShape}
+      # 类型推断：输出 z 与输入 x 类型一致（float16），x 与 y 类型必须相同
+      infer_dtype: |
+        xType = input(0).dtype
+        yType = input(1).dtype
+        assert(xType == yType, 'AddCustom: dtype of input x and y must be identical')
+        return {'z': xType}
+      # 格式推断：输出 z 与输入 x 格式一致（ND）
+      infer_format: |
+        xFormat = input(0).format
+        yFormat = input(1).format
+        assert(xFormat == yFormat, 'AddCustom: format of input x and y must be identical')
+        return {'z': xFormat}
+  kernel:
+    # 绑定的 Kernel 入口函数名（与 add_custom_kernel.cpp 中 extern "C" 函数一致）
+    - func: add_custom
+      inputs:
+        - x
+        - y
+      outputs:
+        - z
+  origin:
+    # 支持的芯片型号（可按实际编译目标增删）
+    - name: Ascend910B
+      version: 1.0
+    - name: Ascend910
+      version: 1.0
