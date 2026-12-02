@@ -1,0 +1,47 @@
+@OpDef({
+    "OpName": "add_custom",
+    "Version": "1.0",
+    "PatType": "VECTOR",
+    "APIType": "GE",
+    "Input": [
+        {
+            "Name": "x",
+            "DataType": ["halffloat"],
+            "Format": ["ND"],
+            "MinShape": [1, 1],
+            "MaxShape": [1024, 1024]
+        },
+        {
+            "Name": "y",
+            "DataType": ["halffloat"],
+            "Format": ["ND"],
+            "MinShape": [1, 1],
+            "MaxShape": [1024, 1024]
+        }
+    ],
+    "Output": [
+        {
+            "Name": "z",
+            "DataType": ["halffloat"],
+            "Format": ["ND"],
+            "MinShape": [1, 1],
+            "MaxShape": [1024, 1024]
+        }
+    ],
+    "Prop": [
+        {
+            "Name": "shape_format",
+            "DataType": "string",
+            "DefaultVal": "nd_nd_nd",
+            "Optional": true
+        }
+    ],
+    "OpDynamicInfo": [
+        {
+            "Type": "GE_INFERENCE",
+            "InferShape": "AddCustomInferShape",
+            "InferDataType": "AddCustomInferDataType",
+            "Tiling": "tiling::AddCustomTilingFunc"
+        }
+    ]
+})
