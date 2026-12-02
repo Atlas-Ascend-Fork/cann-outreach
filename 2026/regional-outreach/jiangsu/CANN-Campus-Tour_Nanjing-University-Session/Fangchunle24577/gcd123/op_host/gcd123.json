@@ -1,0 +1,56 @@
+{
+  "api_version": "1.0.0",
+  "operator": {
+    "name": "Gcd123",
+    "namespace": "GeCustom",
+    "desc": "求两个 4D float16 张量的逐元素最大公约数（GCD）。self 与 other 需满足 4D 广播（逐维相等或为 1），out 形状为 broadcast(self, other)。float16 输入截断为 int32 后计算，gcd(0,0)=0。",
+    "input": [
+      {
+        "name": "self",
+        "dtype": ["float16"],
+        "format": ["ND"],
+        "shape": [0, 0, 0, 0],
+        "required": true
+      },
+      {
+        "name": "other",
+        "dtype": ["float16"],
+        "format": ["ND"],
+        "shape": [0, 0, 0, 0],
+        "required": true
+      }
+    ],
+    "output": [
+      {
+        "name": "out",
+        "dtype": ["float16"],
+        "format": ["ND"],
+        "shape": [0, 0, 0, 0],
+        "required": true
+      }
+    ],
+    "kernel": {
+      "function_name": "gcd123",
+      "arg_list": [
+        { "name": "self", "type": "gm_ptr", "source": "tensor:0" },
+        { "name": "other", "type": "gm_ptr", "source": "tensor:1" },
+        { "name": "out", "type": "gm_ptr", "source": "tensor:2" },
+        { "name": "s4", "type": "int32", "source": "shape[0][0]" },
+        { "name": "s3", "type": "int32", "source": "shape[0][1]" },
+        { "name": "s2", "type": "int32", "source": "shape[0][2]" },
+        { "name": "s1", "type": "int32", "source": "shape[0][3]" },
+        { "name": "t4", "type": "int32", "source": "shape[1][0]" },
+        { "name": "t3", "type": "int32", "source": "shape[1][1]" },
+        { "name": "t2", "type": "int32", "source": "shape[1][2]" },
+        { "name": "t1", "type": "int32", "source": "shape[1][3]" },
+        { "name": "o4", "type": "int32", "source": "shape[2][0]" },
+        { "name": "o3", "type": "int32", "source": "shape[2][1]" },
+        { "name": "o2", "type": "int32", "source": "shape[2][2]" },
+        { "name": "o1", "type": "int32", "source": "shape[2][3]" }
+      ]
+    },
+    "constraint": {
+      "broadcast": "self 与 other 逐维相等或为 1；out 形状 = broadcast(self, other)，且必须为 4D"
+    }
+  }
+}
