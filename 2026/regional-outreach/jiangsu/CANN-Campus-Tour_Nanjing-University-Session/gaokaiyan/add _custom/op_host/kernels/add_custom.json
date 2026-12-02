@@ -1,0 +1,10 @@
+{
+    "api_version": "1.1.0",
+    "kernel_name": "add_custom",
+    "kernel_type": "aicore",
+    "kernel_bin": "add_custom_kernel.o",
+    "source_file": "op_kernel/add_custom_kernel.cpp",
+    "soc": ["ascend310p", "ascend910b1", "ascend910b3", "ascend910b4"],
+    "support_dtype": ["float16"],
+    "support_format": ["ND"]
+}

@@ -1,0 +1,44 @@
+{
+    "api_version": "1.1.0",
+    "op_name": "add_custom",
+    "op_version": "1.0.0",
+    "op_type": "vector",
+    "description": "对两个 float16 二维张量 x、y 做逐元素加法，z = x + y；数据格式 ND，Shape 为 [N2, N1]。",
+    "inputs": [
+        {
+            "name": "x",
+            "index": 0,
+            "data_type": "float16",
+            "format": "ND",
+            "dims": [2],
+            "optional": false
+        },
+        {
+            "name": "y",
+            "index": 1,
+            "data_type": "float16",
+            "format": "ND",
+            "dims": [2],
+            "optional": false
+        }
+    ],
+    "outputs": [
+        {
+            "name": "z",
+            "index": 0,
+            "data_type": "float16",
+            "format": "ND",
+            "dims": [2],
+            "optional": false
+        }
+    ],
+    "kernel": {
+        "kernel_name": "add_custom",
+        "source_path": "op_kernel/add_custom_kernel.cpp",
+        "kernel_type": "aicore"
+    },
+    "tiling": {
+        "tiling_file": "src/add_custom.cpp",
+        "tiling_func": "AddCustomImpl::Tiling"
+    }
+}
