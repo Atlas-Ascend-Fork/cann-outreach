@@ -1,0 +1,20 @@
+2026/CANN-Code-Detective/Challenge04-DivCustomTemplate/kandice/DivCustomTemplate/custom_op/build_out
+
+# 通用构建产物与缓存（Issue #8）
+**/build/
+**/CMakeFiles/
+**/CMakeCache.txt
+**/cmake_install.cmake
+**/__pycache__/
+*.pyc
+
+# macOS 文件系统元数据
+.DS_Store
+# macOS 扩展属性伴生文件（AppleDouble，Issue #875）
+._*
+
+# WPS 自动备份文件（体积大，禁止入库；GitCode 单文件上限 10MB）
+*.wppsnapshot
+*.wppsnapshot.*
+**/.wpp_backup/
+**/wpp_backup/
