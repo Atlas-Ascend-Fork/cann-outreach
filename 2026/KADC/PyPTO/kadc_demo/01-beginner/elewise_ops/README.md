@@ -82,9 +82,9 @@ def add_abs_kernel(
 | `pypto.add` | 将 `a` 与 `abs(b)` 逐元素相加 | |
 
 **API 使用指导**：
-  https://gitcode.com/cann/pypto/blob/master/docs/api/config/pypto-set_vec_tile_shapes.md
-  https://gitcode.com/cann/pypto/blob/master/docs/api/operation/pypto-abs.md
-  https://gitcode.com/cann/pypto/blob/master/docs/api/operation/pypto-add.md
+  https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/config/pypto-set_vec_tile_shapes.md
+  https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/operation/pypto-abs.md
+  https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/operation/pypto-add.md
 
 ### 运行模式
 

@@ -92,11 +92,11 @@ for m_idx in pypto.loop(0, m_loop, 1, name="LOOP_m", idx_name="m_idx"):
 | `pypto.add` | 元素级加法 |
 
 参考文档：
-https://gitcode.com/cann/pypto/blob/master/docs/api/operation/pypto-view.md
-https://gitcode.com/cann/pypto/blob/master/docs/api/config/pypto-set_cube_tile_shapes.md
-https://gitcode.com/cann/pypto/blob/master/docs/api/operation/pypto-matmul.md
-https://gitcode.com/cann/pypto/blob/master/docs/api/config/pypto-set_vec_tile_shapes.md
-https://gitcode.com/cann/pypto/blob/master/docs/api/operation/pypto-add.md
+https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/operation/pypto-view.md
+https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/config/pypto-set_cube_tile_shapes.md
+https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/operation/pypto-matmul.md
+https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/config/pypto-set_vec_tile_shapes.md
+https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/operation/pypto-add.md
 
 
 #### 3. b^T 通过 matmul 随路转置实现

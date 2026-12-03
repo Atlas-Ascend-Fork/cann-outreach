@@ -66,10 +66,10 @@ def softmax_core(x: pypto.Tensor) -> pypto.Tensor:
 | `pypto.sum` | 沿指定维度求和 |
 
 **参考文档**：
-- https://gitcode.com/cann/pypto/blob/master/docs/api/config/pypto-set_vec_tile_shapes.md
-- https://gitcode.com/cann/pypto/blob/master/docs/api/operation/pypto-amax.md
-- https://gitcode.com/cann/pypto/blob/master/docs/api/operation/pypto-exp.md
-- https://gitcode.com/cann/pypto/blob/master/docs/api/operation/pypto-sum.md
+- https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/config/pypto-set_vec_tile_shapes.md
+- https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/operation/pypto-amax.md
+- https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/operation/pypto-exp.md
+- https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/operation/pypto-sum.md
 
 
 ### 2. JIT 内核封装 (`softmax_kernel`)

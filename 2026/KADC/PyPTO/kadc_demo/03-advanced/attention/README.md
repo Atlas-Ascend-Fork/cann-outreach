@@ -91,45 +91,45 @@ attention/
 
 | API | 用途 |
 |-----|------|
-| [`pypto.frontend.jit`](https://gitcode.com/cann/pypto/blob/master/docs/api/config/pypto-frontend-jit.md) | Kernel JIT 编译装饰器，配置 pass_options / runtime_options |
-| [`pypto.loop`](https://gitcode.com/cann/pypto/blob/master/docs/api/controlflow/pypto-loop.md) | 生成硬件级循环（batch / s1 / n_kv / group / s2） |
-| [`pypto.loop_unroll`](https://gitcode.com/cann/pypto/blob/master/docs/api/controlflow/pypto-loop_unroll.md) | 循环展开（s2 tile 维度） |
-| [`pypto.cond`](https://gitcode.com/cann/pypto/blob/master/docs/api/controlflow/pypto-cond.md) | 条件分支（首个/末个 tile 判断） |
+| [`pypto.frontend.jit`](https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/config/pypto-frontend-jit.md) | Kernel JIT 编译装饰器，配置 pass_options / runtime_options |
+| [`pypto.loop`](https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/controlflow/pypto-loop.md) | 生成硬件级循环（batch / s1 / n_kv / group / s2） |
+| [`pypto.loop_unroll`](https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/controlflow/pypto-loop_unroll.md) | 循环展开（s2 tile 维度） |
+| [`pypto.cond`](https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/controlflow/pypto-cond.md) | 条件分支（首个/末个 tile 判断） |
 
 #### 张量构造与视图
 
 | API | 用途 |
 |-----|------|
-| [`pypto.view`](https://gitcode.com/cann/pypto/blob/master/docs/api/operation/pypto-view.md) | 创建张量视图（切片 topk_indices / block_table / query / key） |
-| [`pypto.reshape`](https://gitcode.com/cann/pypto/blob/master/docs/api/tensor/pypto-Tensor-reshape.md) | 张量形状变换（INT8 反量化 reshape 对齐） |
-| [`pypto.concat`](https://gitcode.com/cann/pypto/blob/master/docs/api/tensor/pypto-Tensor-concat.md) | 张量拼接（扩展 INT8 列宽用于 reshape） |
-| [`pypto.assemble`](https://gitcode.com/cann/pypto/blob/master/docs/api/tensor/pypto-Tensor-assemble.md) | 将子张量写入目标偏移位置（拼接 Key/Query, 写回输出） |
+| [`pypto.view`](https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/operation/pypto-view.md) | 创建张量视图（切片 topk_indices / block_table / query / key） |
+| [`pypto.reshape`](https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/tensor/pypto-Tensor-reshape.md) | 张量形状变换（INT8 反量化 reshape 对齐） |
+| [`pypto.concat`](https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/tensor/pypto-Tensor-concat.md) | 张量拼接（扩展 INT8 列宽用于 reshape） |
+| [`pypto.assemble`](https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/tensor/pypto-Tensor-assemble.md) | 将子张量写入目标偏移位置（拼接 Key/Query, 写回输出） |
 
 #### 计算算子
 
 | API | 用途 |
 |-----|------|
-| [`pypto.matmul`](https://gitcode.com/cann/pypto/blob/master/docs/api/tensor/pypto-Tensor-matmul.md) | 矩阵乘法：C1(Q×K^T) 和 C2(Softmax×V) |
-| [`pypto.amax`](https://gitcode.com/cann/pypto/blob/master/docs/api/operation/pypto-amax.md) | 沿指定维度求最大值（Softmax 数值稳定：减最大值防溢出） |
-| [`pypto.exp`](https://gitcode.com/cann/pypto/blob/master/docs/api/operation/pypto-exp.md) | 逐元素指数运算（Softmax 核心） |
-| [`pypto.sum`](https://gitcode.com/cann/pypto/blob/master/docs/api/operation/pypto-sum.md) | 沿指定维度求和（Softmax 归一化因子） |
-| [`pypto.maximum`](https://gitcode.com/cann/pypto/blob/master/docs/api/operation/pypto-maximum.md) | 逐元素取最大值（Flash Attention: mi_new = max(mi, tilda_mij)） |
-| [`pypto.mul`](https://gitcode.com/cann/pypto/blob/master/docs/api/operation/pypto-mul.md) | 逐元素乘法（scale × S, INT8 反量化, Flash 增量修正） |
-| [`pypto.sub`](https://gitcode.com/cann/pypto/blob/master/docs/api/operation/pypto-sub.md) | 逐元素减法（S - max, Flash 增量修正因子） |
-| [`pypto.add`](https://gitcode.com/cann/pypto/blob/master/docs/api/operation/pypto-add.md) | 逐元素加法（Flash 增量更新 li_new, oi_new） |
-| [`pypto.div`](https://gitcode.com/cann/pypto/blob/master/docs/api/operation/pypto-div.md) | 逐元素除法（Softmax 归一化 / Flash 最终归一化 O = oi / li） |
-| [`pypto.cast`](https://gitcode.com/cann/pypto/blob/master/docs/api/operation/pypto-cast.md) | 数据类型转换（INT8→FP16→FP32→BF16 反量化链路） |
-| [`pypto.gather`](https://gitcode.com/cann/pypto/blob/master/docs/api/operation/pypto-gather.md) | 按 topk_indices 从 KV Cache 搬运数据（gather_in_ub / gather_in_l1 的底层依赖） |
+| [`pypto.matmul`](https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/tensor/pypto-Tensor-matmul.md) | 矩阵乘法：C1(Q×K^T) 和 C2(Softmax×V) |
+| [`pypto.amax`](https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/operation/pypto-amax.md) | 沿指定维度求最大值（Softmax 数值稳定：减最大值防溢出） |
+| [`pypto.exp`](https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/operation/pypto-exp.md) | 逐元素指数运算（Softmax 核心） |
+| [`pypto.sum`](https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/operation/pypto-sum.md) | 沿指定维度求和（Softmax 归一化因子） |
+| [`pypto.maximum`](https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/operation/pypto-maximum.md) | 逐元素取最大值（Flash Attention: mi_new = max(mi, tilda_mij)） |
+| [`pypto.mul`](https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/operation/pypto-mul.md) | 逐元素乘法（scale × S, INT8 反量化, Flash 增量修正） |
+| [`pypto.sub`](https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/operation/pypto-sub.md) | 逐元素减法（S - max, Flash 增量修正因子） |
+| [`pypto.add`](https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/operation/pypto-add.md) | 逐元素加法（Flash 增量更新 li_new, oi_new） |
+| [`pypto.div`](https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/operation/pypto-div.md) | 逐元素除法（Softmax 归一化 / Flash 最终归一化 O = oi / li） |
+| [`pypto.cast`](https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/operation/pypto-cast.md) | 数据类型转换（INT8→FP16→FP32→BF16 反量化链路） |
+| [`pypto.gather`](https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/operation/pypto-gather.md) | 按 topk_indices 从 KV Cache 搬运数据（gather_in_ub / gather_in_l1 的底层依赖） |
 
 #### Tiling 与编译配置
 
 | API | 用途 |
 |-----|------|
-| [`pypto.set_vec_tile_shapes`](https://gitcode.com/cann/pypto/blob/master/docs/api/config/pypto-set_vec_tile_shapes.md) | 设置向量算子 tile 尺寸（Gather / Softmax / Flash 更新） |
-| [`pypto.set_cube_tile_shapes`](https://gitcode.com/cann/pypto/blob/master/docs/api/config/pypto-set_cube_tile_shapes.md) | 设置 Cube matmul tile 尺寸（C1: Q×K^T, C2: Softmax×V） |
-| [`pypto.set_matrix_size`](https://gitcode.com/cann/pypto/blob/master/docs/api/config/pypto-set_matrix_size.md) | 设置 matmul 矩阵尺寸 [M, K, N] |
-| [`pypto.set_semantic_label`](https://gitcode.com/cann/pypto/blob/master/docs/api/config/pypto-set_semantic_label.md) | 设置语义标签（Sa_V0 / Sa_C1 / Sa_V1 / Sa_C2 / Sa_V2） |
-| [`pypto.set_pass_options`](https://gitcode.com/cann/pypto/blob/master/docs/api/config/pypto-set_pass_options.md) | 编译期 Pass 选项（BF16 路径 scope 隔离） |
+| [`pypto.set_vec_tile_shapes`](https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/config/pypto-set_vec_tile_shapes.md) | 设置向量算子 tile 尺寸（Gather / Softmax / Flash 更新） |
+| [`pypto.set_cube_tile_shapes`](https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/config/pypto-set_cube_tile_shapes.md) | 设置 Cube matmul tile 尺寸（C1: Q×K^T, C2: Softmax×V） |
+| [`pypto.set_matrix_size`](https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/config/pypto-set_matrix_size.md) | 设置 matmul 矩阵尺寸 [M, K, N] |
+| [`pypto.set_semantic_label`](https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/config/pypto-set_semantic_label.md) | 设置语义标签（Sa_V0 / Sa_C1 / Sa_V1 / Sa_C2 / Sa_V2） |
+| [`pypto.set_pass_options`](https://gitcode.com/cann/pypto/blob/master/docs/zh/api/tensor_api/config/pypto-set_pass_options.md) | 编译期 Pass 选项（BF16 路径 scope 隔离） |
 
 ### 3. 关键设计决策
 
