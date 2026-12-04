@@ -18,6 +18,7 @@
 import numpy as np
 import os
 import argparse
+import sys
 
 from golden import compute_golden
 
