@@ -1,8 +1,8 @@
-# Challenge 17 · Silu —— Sigmoid 加权激活算子
+# Challenge 17 · SiLU —— Sigmoid 加权激活算子
 
 ## 题目背景
 
-Silu（Swish，`y = x · sigmoid(x)`）是光滑的非饱和激活函数，YOLOv5 之后的目标检测网络与部分 Transformer 变体均以其替代 ReLU，是复合激活类的典型代表。
+SiLU（**Sigmoid Linear Unit**，`y = x · sigmoid(x)`）是光滑的非饱和激活函数，YOLOv5 之后的目标检测网络与部分 Transformer 变体均以其作为激活函数。
 
 本题为开源仓规范化算子开发：基于 Ascend C 在昇腾 NPU 上完成 Silu 算子的 Tiling 函数（op_host 侧）与核函数实现（op_kernel 侧）。本题回到单输入结构：kernel 内复用挑战 07 的 `Sigmoid` 指令再接一次 `Mul` 即可，亮点在于输出 Tensor 直接复用为中间结果，全程无需临时 Tensor。
 
