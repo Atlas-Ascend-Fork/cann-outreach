@@ -1,4 +1,4 @@
-﻿# [苏州城市学院] liyinan Ascend C 算子提交
+# [苏州城市学院] liyinan Ascend C 算子提交
 
 提交者目录：`2026/regional-outreach/jiangsu/CANN-Campus-Tour_Nanjing-University-Session/liyinan`
 

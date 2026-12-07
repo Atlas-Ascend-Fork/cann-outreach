@@ -25,4 +25,4 @@ opapi 工程的完整结果由外层 NPU example 校验；内层 CPU UT 的 fixt
 
 多核切分：tiling 按 MIN_SPLIT_THRESHOLD=1024 控制每核最少数据量，blockFactor = CeilDiv(totalNum, usedCoreNum)，ubFactor 按三条输入双缓冲 + 一条输出双缓冲队列（32B/元素）预算并预留一半 UB，分块对齐 256 元素兼容 Duplicate 广播整块，SetBlockDim 按实际所需核数启动。
 
-kernel 采用 CopyIn→Compute→CopyOut 三段式流水 + 双缓冲；对齐走 DataCopy 快路径，非 32 整倍数维度回退 DataCopyPad；clip_value_min/max 为标量（元素个数 ≤1）时经 GM GetValue 读取并 Duplicate 广播成整块（标量广播语义）。两次裁剪间加 PipeBarrier<PIPE_V> 同步。CANNJudge 验证集 5/5 PASS（float16/float32/int32 全 dtype，含标量与非对齐场景，precision_ratio=1）。
+kernel 采用 CopyIn→Compute→CopyOut 三段式流水 + 双缓冲；对齐走 DataCopy 快路径，非 32 整倍数维度回退 DataCopyPad；clip_value_min/max 为标量（元素个数 ≤1）时经 GM GetValue 读取并 Duplicate 广播成整块（标量广播语义）。两次裁剪间加 `PipeBarrier<PIPE_V>` 同步。CANNJudge 验证集 5/5 PASS（float16/float32/int32 全 dtype，含标量与非对齐场景，precision_ratio=1）。

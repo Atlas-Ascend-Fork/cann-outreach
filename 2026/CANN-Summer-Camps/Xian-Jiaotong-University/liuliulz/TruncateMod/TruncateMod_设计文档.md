@@ -156,18 +156,18 @@ kernel侧实现Init和Process两个阶段，Process包括数据搬入（CopyIn�
 
 | 缓冲区 | 类型 | 大小(每元素) | 用途 |
 | --- | --- | --- | --- |
-| inputQueueX | TQue<T>(×2) | 2×sizeof(T) | x1数据双缓冲 |
-| inputQueueY | TQue<T>(×2) | 2×sizeof(T) | x2数据双缓冲 |
-| outputQueue | TQue<T>(×2) | 2×sizeof(T) | y数据双缓冲 |
-| x1F32Buf | TBuf<float> | 4 | x1的float32临时存储 |
-| x2F32Buf | TBuf<float> | 4 | x2的float32临时存储 |
-| floorBuf | TBuf<float> | 4 | floor(q)结果 |
-| ceilBuf | TBuf<float> | 4 | ceil(q)结果/bf16的int32临时 |
-| negBuf | TBuf<float> | 4 | -q中间值 |
-| zeroBuf | TBuf<float> | 4 | 零向量（Compare基准+Add基准） |
-| tqBuf | TBuf<float> | 4 | 截断后商 |
-| prodBuf | TBuf<float> | 4 | 乘积tq×x2 |
-| remBuf | TBuf<float> | 4 | 余数结果 |
+| inputQueueX | `TQue<T>(×2)` | 2×sizeof(T) | x1数据双缓冲 |
+| inputQueueY | `TQue<T>(×2)` | 2×sizeof(T) | x2数据双缓冲 |
+| outputQueue | `TQue<T>(×2)` | 2×sizeof(T) | y数据双缓冲 |
+| x1F32Buf | `TBuf<float>` | 4 | x1的float32临时存储 |
+| x2F32Buf | `TBuf<float>` | 4 | x2的float32临时存储 |
+| floorBuf | `TBuf<float>` | 4 | floor(q)结果 |
+| ceilBuf | `TBuf<float>` | 4 | ceil(q)结果/bf16的int32临时 |
+| negBuf | `TBuf<float>` | 4 | -q中间值 |
+| zeroBuf | `TBuf<float>` | 4 | 零向量（Compare基准+Add基准） |
+| tqBuf | `TBuf<float>` | 4 | 截断后商 |
+| prodBuf | `TBuf<float>` | 4 | 乘积tq×x2 |
+| remBuf | `TBuf<float>` | 4 | 余数结果 |
 | scratchBuf | TBuf<uint8_t> | 1 | Floor操作临时空间 |
 | maskBuf | TBuf<uint8_t> | 1 | Compare结果掩码 |
 

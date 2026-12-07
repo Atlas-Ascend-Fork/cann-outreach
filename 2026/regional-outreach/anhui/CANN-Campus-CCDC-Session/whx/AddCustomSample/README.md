@@ -10,39 +10,39 @@
     <th>调用方式</th><th>目录</th><th>描述</th>
     <tr>
         <!-- 列的方向占据7个cell -->
-        <td rowspan='7'><a href="./FrameworkLaunch"> FrameworkLaunch</td>
-        <td><a href="./FrameworkLaunch/AclNNInvocation"> AclNNInvocation</td><td>通过aclnn调用的方式调用AddCustom算子。</td>
+        <td rowspan='7'><a href="./FrameworkLaunch"> FrameworkLaunch</a></td>
+        <td><a href="./FrameworkLaunch/AclNNInvocation"> AclNNInvocation</a></td><td>通过aclnn调用的方式调用AddCustom算子。</td>
     </tr>
     <tr>
-        <td><a href="./FrameworkLaunch/AclNNInvocationNaive"> AclNNInvocationNaive</td><td>通过aclnn调用的方式调用AddCustom算子, 简化了编译脚本。</td>
+        <td><a href="./FrameworkLaunch/AclNNInvocationNaive"> AclNNInvocationNaive</a></td><td>通过aclnn调用的方式调用AddCustom算子, 简化了编译脚本。</td>
     </tr>
     <tr>
-        <td><a href="./FrameworkLaunch/AclOfflineModel"> AclOfflineModel</td><td>通过aclopExecuteV2调用的方式调用AddCustom算子。</td>
+        <td><a href="./FrameworkLaunch/AclOfflineModel"> AclOfflineModel</a></td><td>通过aclopExecuteV2调用的方式调用AddCustom算子。</td>
     </tr>
     <tr>
-        <td><a href="./FrameworkLaunch/AclOnlineModel"> AclOnlineModel</td><td>通过aclopCompile调用的方式调用AddCustom算子。</td>
+        <td><a href="./FrameworkLaunch/AclOnlineModel"> AclOnlineModel</a></td><td>通过aclopCompile调用的方式调用AddCustom算子。</td>
     </tr>
     <tr>
-        <td><a href="./FrameworkLaunch/CppExtensions"> CppExtensions</td><td>Pybind方式调用AddCustom算子。</td>
+        <td><a href="./FrameworkLaunch/CppExtensions"> CppExtensions</a></td><td>Pybind方式调用AddCustom算子。</td>
     </tr>
     <tr>
-        <td><a href="./FrameworkLaunch/PytorchInvocation"> PytorchInvocation</td><td>通过pytorch调用的方式调用AddCustom算子。</td>
+        <td><a href="./FrameworkLaunch/PytorchInvocation"> PytorchInvocation</a></td><td>通过pytorch调用的方式调用AddCustom算子。</td>
     </tr>
     <tr>
-        <td><a href="./FrameworkLaunch/TensorflowInvocation"> TensorflowInvocation</td><td>通过tensorflow调用的方式调用AddCustom算子。</td>
+        <td><a href="./FrameworkLaunch/TensorflowInvocation"> TensorflowInvocation</a></td><td>通过tensorflow调用的方式调用AddCustom算子。</td>
     </tr>
     <tr>
         <!-- 列的方向占据4个cell -->
-        <td rowspan='4'><a href="./KernelLaunch"> KernelLaunch</td>
+        <td rowspan='4'><a href="./KernelLaunch"> KernelLaunch</a></td>
     </tr>
     <tr>
-        <td><a href="./KernelLaunch/AddKernelInvocationNeo"> AddKernelInvocationNeo</td><td>Kernel Launch方式调用核函数样例。</td>
+        <td><a href="./KernelLaunch/AddKernelInvocationNeo"> AddKernelInvocationNeo</a></td><td>Kernel Launch方式调用核函数样例。</td>
     </tr>
     <tr>
-        <td><a href="./KernelLaunch/AddKernelInvocationTilingNeo"> AddKernelInvocationTilingNeo</td><td>Kernel Launch方式调用核函数样例，带有Tiling。</td>
+        <td><a href="./KernelLaunch/AddKernelInvocationTilingNeo"> AddKernelInvocationTilingNeo</a></td><td>Kernel Launch方式调用核函数样例，带有Tiling。</td>
     </tr>
     <tr>
-        <td><a href="./KernelLaunch/CppExtensions"> CppExtensions</td><td>pybind11方式调用核函数样例，带有Tiling。</td>
+        <td><a href="./KernelLaunch/CppExtensions"> CppExtensions</a></td><td>pybind11方式调用核函数样例，带有Tiling。</td>
     </tr>
 </table>
 
@@ -54,14 +54,10 @@ z = x + y
 ## 算子规格描述
 <table>
 <tr><td rowspan="1" align="center">算子类型(OpType)</td><td colspan="4" align="center">Add</td></tr>
-</tr>
 <tr><td rowspan="3" align="center">算子输入</td><td align="center">name</td><td align="center">shape</td><td align="center">data type</td><td align="center">format</td></tr>
 <tr><td align="center">x</td><td align="center">8 * 2048</td><td align="center">float</td><td align="center">ND</td></tr>
 <tr><td align="center">y</td><td align="center">8 * 2048</td><td align="center">float</td><td align="center">ND</td></tr>
-</tr>
-</tr>
 <tr><td rowspan="1" align="center">算子输出</td><td align="center">z</td><td align="center">8 * 2048</td><td align="center">float</td><td align="center">ND</td></tr>
-</tr>
 <tr><td rowspan="1" align="center">核函数名</td><td colspan="4" align="center">add_custom</td></tr>
 </table>
 

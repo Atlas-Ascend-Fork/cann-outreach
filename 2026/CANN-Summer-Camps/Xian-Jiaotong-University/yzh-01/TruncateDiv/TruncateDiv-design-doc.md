@@ -136,7 +136,7 @@ __global__ __aicore__ void truncate_div(GM_ADDR x1, GM_ADDR x2, GM_ADDR y,
 
 通过模板参数 `schMode`（0/1/2）区分数据类型，编译期即确定计算路径，避免运行时分支开销。
 
-**Kernel 类（TruncateDiv<T>）**：
+**Kernel 类（`TruncateDiv<T>`）**：
 
 | 方法 | 说明 |
 |------|------|
@@ -268,7 +268,7 @@ code/
 
 | 决策 | 原因 |
 |------|------|
-| fp16 也使用 Cast→fp32 路径 | 避免 Div<half> 结果在整数边界处因 fp16 精度不足被错误舍入 |
+| fp16 也使用 Cast→fp32 路径 | 避免 `Div<half>` 结果在整数边界处因 fp16 精度不足被错误舍入 |
 | CeilAlign 而非 FloorAlign | 确保 `perCoreNum × blockDim ≥ totalNum`，避免丢失末尾元素 |
 | MIN_ELEMS_PER_CORE=2048 | 平衡多核并行度与每核算子初始化开销，避免 64 核各处理 ~80 元素的低效场景 |
 | 不使用 `GetTruncMaxMinTmpSize()` | CANN 9.0.0 下该 API 头文件 include path 不兼容，改用公式直接计算 |

@@ -102,12 +102,12 @@ kernel侧实现 `Init` 和 `Process` 两个阶段，`Process` 包括数据搬入
 
 | 缓冲区 | 类型 | 大小(每元素) | 用途 |
 | :--- | :--- | :--- | :--- |
-| inputQueueX1 | TQue<T>(×2) | 2×sizeof(T) | x1数据双缓冲 |
-| inputQueueX2 | TQue<T>(×2) | 2×sizeof(T) | x2数据双缓冲 |
-| outputQueueY | TQue<T>(×2) | 2×sizeof(T) | y数据双缓冲 |
-| calcBufF1 | TBuf<float> | 4 | float32计算临时缓存1 |
-| calcBufF2 | TBuf<float> | 4 | float32计算临时缓存2 |
-| calcBufF3 | TBuf<float> | 4 | float32计算临时缓存3 |
+| inputQueueX1 | `TQue<T>(×2)` | 2×sizeof(T) | x1数据双缓冲 |
+| inputQueueX2 | `TQue<T>(×2)` | 2×sizeof(T) | x2数据双缓冲 |
+| outputQueueY | `TQue<T>(×2)` | 2×sizeof(T) | y数据双缓冲 |
+| calcBufF1 | `TBuf<float>` | 4 | float32计算临时缓存1 |
+| calcBufF2 | `TBuf<float>` | 4 | float32计算临时缓存2 |
+| calcBufF3 | `TBuf<float>` | 4 | float32计算临时缓存3 |
 | calcBufI | TBuf<int32_t> | 4 | 向零取整用的int32缓存 |
 
 ### 支持硬件

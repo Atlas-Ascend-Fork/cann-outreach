@@ -47,11 +47,11 @@ y = |x|
 
 | 数学操作 | 对应 API | 关键参数 | 数据布局 | 官方文档 |
 |---------|---------|---------|---------|---------|
-| 数据搬运 GM→UB | DataCopyPad | dst(LocalTensor), src(GlobalTensor), copyParams, padParams | 连续布局 | [DataCopyPad](asc-devkit/docs/api/SIMD-API/基础API/Memory数据搬运/DataCopy/DataCopyPad.md) |
-| 绝对值计算 | Abs | dst(LocalTensor), src(LocalTensor), count | 连续布局 | [Abs](asc-devkit/docs/api/SIMD-API/基础API/Memory矢量计算/基础算术/Abs.md) |
-| 数据搬运 UB→GM | DataCopyPad | dst(GlobalTensor), src(LocalTensor), copyParams | 连续布局 | [DataCopyPad](asc-devkit/docs/api/SIMD-API/基础API/Memory数据搬运/DataCopy/DataCopyPad.md) |
+| 数据搬运 GM→UB | DataCopyPad | dst(LocalTensor), src(GlobalTensor), copyParams, padParams | 连续布局 | [DataCopyPad](https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/memory_data_transfer/DataCopy/DataCopyPad.md) |
+| 绝对值计算 | Abs | dst(LocalTensor), src(LocalTensor), count | 连续布局 | [Abs](https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/memory_vector_compute/basic_arithmetic/Abs.md) |
+| 数据搬运 UB→GM | DataCopyPad | dst(GlobalTensor), src(LocalTensor), copyParams | 连续布局 | [DataCopyPad](https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/memory_data_transfer/DataCopy/DataCopyPad.md) |
 
-**API 选择原则**：优先使用 DataCopyPad（来自 [api-datacopy.md §选择规则](.opencode/skills/ascendc-api-best-practices/references/api-datacopy.md#选择规则)）
+**API 选择原则**：优先使用 DataCopyPad（来自 api-datacopy.md §选择规则）
 - 自动处理非对齐，无需手动判断 32 字节对齐
 - CopyIn 和 CopyOut 都适用
 - Tiling 设计时可能产生非对齐的 tile 大小（尾块处理）
@@ -63,9 +63,9 @@ y = |x|
 
 | API | 数据布局 | 功能需求 | API选择 | 限制条件 | 匹配 | 文档 |
 |-----|---------|---------|---------|---------|-----|------|
-| DataCopyPad (GM→UB) | 连续布局 | GM到UB的数据搬运，支持非对齐 | `DataCopyPad(LocalTensor<T>& dst, GlobalTensor<T>& src, const DataCopyParams& copyParams, const DataCopyPadParams& padParams)` | blockLen单位为字节，支持非对齐搬运 | ✅ | [链接](asc-devkit/docs/api/SIMD-API/基础API/Memory数据搬运/DataCopy/DataCopyPad.md) |
-| Abs | 连续布局，32B对齐要求 | 逐元素绝对值计算 | `Abs(LocalTensor<T>& dst, LocalTensor<T>& src, int32_t count)` | 地址需32B对齐，支持half/float | ✅ | [链接](asc-devkit/docs/api/SIMD-API/基础API/Memory矢量计算/基础算术/Abs.md) |
-| DataCopyPad (UB→GM) | 连续布局 | UB到GM的数据搬运，支持非对齐 | `DataCopyPad(GlobalTensor<T>& dst, LocalTensor<T>& src, const DataCopyParams& copyParams)` | blockLen单位为字节，自动处理非对齐 | ✅ | [链接](asc-devkit/docs/api/SIMD-API/基础API/Memory数据搬运/DataCopy/DataCopyPad.md) |
+| DataCopyPad (GM→UB) | 连续布局 | GM到UB的数据搬运，支持非对齐 | `DataCopyPad(LocalTensor<T>& dst, GlobalTensor<T>& src, const DataCopyParams& copyParams, const DataCopyPadParams& padParams)` | blockLen单位为字节，支持非对齐搬运 | ✅ | [链接](https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/memory_data_transfer/DataCopy/DataCopyPad.md) |
+| Abs | 连续布局，32B对齐要求 | 逐元素绝对值计算 | `Abs(LocalTensor<T>& dst, LocalTensor<T>& src, int32_t count)` | 地址需32B对齐，支持half/float | ✅ | [链接](https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/memory_vector_compute/basic_arithmetic/Abs.md) |
+| DataCopyPad (UB→GM) | 连续布局 | UB到GM的数据搬运，支持非对齐 | `DataCopyPad(GlobalTensor<T>& dst, LocalTensor<T>& src, const DataCopyParams& copyParams)` | blockLen单位为字节，自动处理非对齐 | ✅ | [链接](https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/memory_data_transfer/DataCopy/DataCopyPad.md) |
 
 **验证清单**（每个 API 必须完成）：
 - [x] 1. 数据布局确认（连续布局）
@@ -278,7 +278,7 @@ uint32_t ubFormerFP16 = (24576 / 128) * 128;              // = 24576 元素
 
 **适用场景**：所有 Elementwise 算子（输入输出 Shape 相同）
 
-**标准三段式结构**（来自 [api-buffer.md §Double Buffer 流水线并行](.opencode/skills/ascendc-api-best-practices/references/api-buffer.md#double-buffer-流水线并行)）：
+**标准三段式结构**（来自 api-buffer.md §Double Buffer 流水线并行）：
 
 ```
 CopyIn → Compute → CopyOut

@@ -69,15 +69,15 @@
 
 | 数学操作 | 对应 API | 关键参数 | 数据布局 | 官方文档 |
 |---------|---------|---------|---------|---------|
-| 行最大值 | `ReduceMax<float, Pattern::Reduce::AR>` (Level 2) | `(dst, src, tmpBuf, srcShape={1,R_align}, true)` | 连续 2D，32B 内轴对齐 | [ReduceMax-91](../../../asc-devkit/docs/api/SIMD-API/高阶API/归约操作/ReduceMax接口/ReduceMax-91.md) |
-| 行最大值(chunk) | `ReduceMax<float>` (Level 1, count) | `(dst, src, tmpBuf, chunkLen, false)` | 连续 1D | [ReduceMax](../../../asc-devkit/docs/api/SIMD-API/基础API/Memory矢量计算/归约计算/ReduceMax.md) |
-| 行求和 | `ReduceSum<float, Pattern::Reduce::AR>` (Level 2) | `(dst, src, tmpBuf, srcShape={1,R_align}, true)` | 连续 2D，32B 内轴对齐 | [ReduceSum-90](../../../asc-devkit/docs/api/SIMD-API/高阶API/归约操作/ReduceSum接口/ReduceSum-90.md) |
-| 行求和(chunk) | `ReduceSum<float>` (Level 1, count) | `(dst, src, tmpBuf, chunkLen)` | 连续 1D | [ReduceSum](../../../asc-devkit/docs/api/SIMD-API/基础API/Memory矢量计算/归约计算/ReduceSum.md) |
-| 减去最大值 | `Adds<float>` (vector + scalar) | `(dst, src, -max_val, R)` | 连续 1D | [Adds](../../../asc-devkit/docs/api/SIMD-API/基础API/Memory矢量计算/基础算术/Adds.md) |
-| 除以 sum | `Muls<float>` (vector × scalar) | `(dst, src, 1.0/sum_val, R)` | 连续 1D | [Muls](../../../asc-devkit/docs/api/SIMD-API/基础API/Memory矢量计算/基础算术/Muls.md) |
-| 指数运算 | `Exp<float>` | `(dst, src, R)` | 连续 1D | [Exp](../../../asc-devkit/docs/api/SIMD-API/基础API/Memory矢量计算/基础算术/Exp.md) |
+| 行最大值 | `ReduceMax<float, Pattern::Reduce::AR>` (Level 2) | `(dst, src, tmpBuf, srcShape={1,R_align}, true)` | 连续 2D，32B 内轴对齐 | [ReduceMax-91](https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/memory_vector_compute/reduction/ReduceMax.md) |
+| 行最大值(chunk) | `ReduceMax<float>` (Level 1, count) | `(dst, src, tmpBuf, chunkLen, false)` | 连续 1D | [ReduceMax](https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/memory_vector_compute/reduction/ReduceMax.md) |
+| 行求和 | `ReduceSum<float, Pattern::Reduce::AR>` (Level 2) | `(dst, src, tmpBuf, srcShape={1,R_align}, true)` | 连续 2D，32B 内轴对齐 | [ReduceSum-90](https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/memory_vector_compute/reduction/ReduceSum.md) |
+| 行求和(chunk) | `ReduceSum<float>` (Level 1, count) | `(dst, src, tmpBuf, chunkLen)` | 连续 1D | [ReduceSum](https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/memory_vector_compute/reduction/ReduceSum.md) |
+| 减去最大值 | `Adds<float>` (vector + scalar) | `(dst, src, -max_val, R)` | 连续 1D | [Adds](https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/memory_vector_compute/basic_arithmetic/Adds.md) |
+| 除以 sum | `Muls<float>` (vector × scalar) | `(dst, src, 1.0/sum_val, R)` | 连续 1D | [Muls](https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/memory_vector_compute/basic_arithmetic/Muls.md) |
+| 指数运算 | `Exp<float>` | `(dst, src, R)` | 连续 1D | [Exp](https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/memory_vector_compute/basic_arithmetic/Exp.md) |
 | GM→UB 搬入 | `DataCopyPad<float>` | `(dst, src, copyParams, padParams)` | GM 连续→UB 对齐 | DataCopyPad (asc-devkit) |
-| UB→GM 搬出 | `DataCopy<float>` | `(dst, src, count)` | UB→GM 连续 | [DataCopy](../../../asc-devkit/docs/api/SIMD-API/基础API/Memory数据搬运/DataCopy/基础数据搬运.md) |
+| UB→GM 搬出 | `DataCopy<float>` | `(dst, src, count)` | UB→GM 连续 | [DataCopy](https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/memory_data_transfer/DataCopy/DataCopy.md) |
 
 #### 1.2.1 API 语义验证
 

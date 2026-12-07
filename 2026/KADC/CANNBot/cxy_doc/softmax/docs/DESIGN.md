@@ -28,7 +28,7 @@
 | 技术路线 | 通用 SIMD/MemBase | 目标架构 DAV_2201，算子类型为 Reduction/vector，非 Matmul/Cube，不触发 RegBase/Blaze 路线 |
 | 核心计算 API | SoftMax 高阶 API | 内部完成 ReduceMax→Broadcast→Sub→Exp→ReduceSum→Broadcast→Div 全流程，数值稳定（内置 max 减法），性能优化（支持 BasicBlock 模式），官方示例验证 |
 | 归约模式 | AR 模式（尾轴） | Softmax 沿尾轴归约时，shape 合轴后为 (A1, R)，A0=1，属于 AR 模式 |
-| 精度策略 | FP16 混合精度 / FP32 纯精度 | FP16 使用 SoftMax<half> 异质模板（内部 float 计算），FP32 使用 SoftMax<float> 同质模板 |
+| 精度策略 | FP16 混合精度 / FP32 纯精度 | FP16 使用 `SoftMax<half>` 异质模板（内部 float 计算），FP32 使用 `SoftMax<float>` 同质模板 |
 
 ---
 
@@ -53,11 +53,11 @@ softmax(x_i) = exp(x_i - max(x)) / sum(exp(x_i - max(x)))
 
 | 数学操作 | 对应 API | 关键参数 | 数据布局 | 官方文档 |
 |---------|---------|---------|---------|---------|
-| ReduceMax+Broadcast+Sub+Exp+ReduceSum+Broadcast+Div (组合) | `SoftMax<T>` | dst, sum, max, src, sharedTmpBuffer, tiling, shapeInfo | (M, alignedK) ND 格式，尾轴 32B 对齐 | [SoftMax.md](asc-devkit/docs/api/SIMD-API/高阶API/激活函数/SoftMax接口/SoftMax.md) |
-| Tiling 参数计算 | `SoftMaxTilingFunc` | srcShape, dataTypeSize, localWorkSpaceSize | — | [SoftMax-SimpleSoftMax-Tiling.md](asc-devkit/docs/api/SIMD-API/高阶API/激活函数/SoftMax接口/SoftMax-SimpleSoftMax-Tiling.md) |
+| ReduceMax+Broadcast+Sub+Exp+ReduceSum+Broadcast+Div (组合) | `SoftMax<T>` | dst, sum, max, src, sharedTmpBuffer, tiling, shapeInfo | (M, alignedK) ND 格式，尾轴 32B 对齐 | [SoftMax.md](https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/high_level_api/activation/SoftMax/SoftMax.md) |
+| Tiling 参数计算 | `SoftMaxTilingFunc` | srcShape, dataTypeSize, localWorkSpaceSize | — | [SoftMax-SimpleSoftMax-Tiling.md](https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/high_level_api/activation/SoftMax/SoftMax-SimpleSoftMax-Tiling.md) |
 | 最小临时空间 | `GetSoftMaxMinTmpSize` | srcShape, dataTypeSize, isReuseSource | — | 同上 |
-| BasicBlock 判断 | `IsBasicBlockInSoftMax` | tiling, dataTypeSize | — | [IsBasicBlockInSoftMax.md](asc-devkit/docs/api/SIMD-API/高阶API/激活函数/SoftMax接口/IsBasicBlockInSoftMax.md) |
-| 极端值行后处理 | `AdjustSoftMaxRes<T1,T2>` | softMaxRes, maxTensor, from, to, shapeInfo | (M, K) ND 格式 | [AdjustSoftMaxRes.md](asc-devkit/docs/api/SIMD-API/高阶API/激活函数/SoftMax接口/AdjustSoftMaxRes.md) |
+| BasicBlock 判断 | `IsBasicBlockInSoftMax` | tiling, dataTypeSize | — | [IsBasicBlockInSoftMax.md](https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/high_level_api/activation/SoftMax/IsBasicBlockInSoftMax.md) |
+| 极端值行后处理 | `AdjustSoftMaxRes<T1,T2>` | softMaxRes, maxTensor, from, to, shapeInfo | (M, K) ND 格式 | [AdjustSoftMaxRes.md](https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/high_level_api/activation/SoftMax/AdjustSoftMaxRes.md) |
 | GM→UB（对齐） | `DataCopy` | srcGm, dstLocal, count | 连续，32B 对齐 | 标准 API |
 | GM→UB（非对齐） | `DataCopyPad` | srcGm, dstLocal, copyParams, padParams | 按 row 拷贝+填充 | 标准 API |
 | UB→GM（对齐） | `DataCopy` | srcLocal, dstGm, count | 连续 | 标准 API |
@@ -67,12 +67,12 @@ softmax(x_i) = exp(x_i - max(x)) / sum(exp(x_i - max(x)))
 
 | API | 数据布局 | 功能需求 | API选择 | 限制条件 | 匹配 | 文档 |
 |-----|---------|---------|---------|---------|-----|------|
-| SoftMax (同质 float) | ND 格式，(M, alignedK)，尾轴 32B 对齐 | 沿尾轴 SoftMax 计算 | `SoftMax<float, false, isBasicBlock>(dst, sum, max, src, tmpBuf, tiling, shapeInfo)` | srcTensor 尾轴 32B 对齐；sum/max 尾轴固定 32B；dst 可复用 src | ✅ | [SoftMax.md](asc-devkit/docs/api/SIMD-API/高阶API/激活函数/SoftMax接口/SoftMax.md) |
+| SoftMax (同质 float) | ND 格式，(M, alignedK)，尾轴 32B 对齐 | 沿尾轴 SoftMax 计算 | `SoftMax<float, false, isBasicBlock>(dst, sum, max, src, tmpBuf, tiling, shapeInfo)` | srcTensor 尾轴 32B 对齐；sum/max 尾轴固定 32B；dst 可复用 src | ✅ | [SoftMax.md](https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/high_level_api/activation/SoftMax/SoftMax.md) |
 | SoftMax (异质 half) | ND 格式，(M, alignedK)，尾轴 32B 对齐 | FP16 输入+FP32 内部计算 | `SoftMax<half, false, isBasicBlock>(dst<half>, sum<float>, max<float>, src<half>, tmpBuf, tiling, shapeInfo)` | dst=half, sum/max=float；内部 ReduceMax/ReduceSum 用 float 精度 | ✅ | 同上（异质模板签名） |
-| SoftMaxTilingFunc | — | 计算 SoftMax 所需 Tiling 参数 | `SoftMaxTilingFunc(srcShape, dataTypeSize, localWorkSpaceSize, softmaxTiling)` | localWorkSpaceSize ≥ GetSoftMaxMinTmpSize 返回值 | ✅ | [SoftMax-SimpleSoftMax-Tiling.md](asc-devkit/docs/api/SIMD-API/高阶API/激活函数/SoftMax接口/SoftMax-SimpleSoftMax-Tiling.md) |
+| SoftMaxTilingFunc | — | 计算 SoftMax 所需 Tiling 参数 | `SoftMaxTilingFunc(srcShape, dataTypeSize, localWorkSpaceSize, softmaxTiling)` | localWorkSpaceSize ≥ GetSoftMaxMinTmpSize 返回值 | ✅ | [SoftMax-SimpleSoftMax-Tiling.md](https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/high_level_api/activation/SoftMax/SoftMax-SimpleSoftMax-Tiling.md) |
 | GetSoftMaxMinTmpSize | — | 获取最小临时空间大小 | `GetSoftMaxMinTmpSize(srcShape, dataTypeSize, isReuseSource)` | dataTypeSize: half=2, float=4 | ✅ | 同上 |
-| IsBasicBlockInSoftMax | — | 判断是否满足 BasicBlock 条件 | `IsBasicBlockInSoftMax(tiling, dataTypeSize)` | 返回 bool | ✅ | [IsBasicBlockInSoftMax.md](asc-devkit/docs/api/SIMD-API/高阶API/激活函数/SoftMax接口/IsBasicBlockInSoftMax.md) |
-| AdjustSoftMaxRes | ND 格式，(M, alignedK) | max==指定值时将 softmax 结果置为自定义值 | `AdjustSoftMaxRes<T1, float>(softMaxRes, maxTensor, from, to, shapeInfo)` | from 为浮点数的十六进制表示；maxTensor 尾轴 32B 固定 | ✅ | [AdjustSoftMaxRes.md](asc-devkit/docs/api/SIMD-API/高阶API/激活函数/SoftMax接口/AdjustSoftMaxRes.md) |
+| IsBasicBlockInSoftMax | — | 判断是否满足 BasicBlock 条件 | `IsBasicBlockInSoftMax(tiling, dataTypeSize)` | 返回 bool | ✅ | [IsBasicBlockInSoftMax.md](https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/high_level_api/activation/SoftMax/IsBasicBlockInSoftMax.md) |
+| AdjustSoftMaxRes | ND 格式，(M, alignedK) | max==指定值时将 softmax 结果置为自定义值 | `AdjustSoftMaxRes<T1, float>(softMaxRes, maxTensor, from, to, shapeInfo)` | from 为浮点数的十六进制表示；maxTensor 尾轴 32B 固定 | ✅ | [AdjustSoftMaxRes.md](https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/high_level_api/activation/SoftMax/AdjustSoftMaxRes.md) |
 | DataCopyPad | GM 连续 → UB 按 row 拷贝+填充 | 非对齐尾轴数据搬入 | `DataCopyPad(dstLocal, srcGm[offset], DataCopyExtParams{1, colBytes, 0,0,0}, DataCopyPadExtParams{false,0,0,0})` | blockLen 用有效长度（非对齐长度） | ✅ | 标准 API |
 
 **验证清单**：

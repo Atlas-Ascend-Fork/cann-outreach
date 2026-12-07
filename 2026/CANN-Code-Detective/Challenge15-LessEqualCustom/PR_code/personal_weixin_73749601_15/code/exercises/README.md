@@ -19,7 +19,7 @@ opapi 工程的完整结果由外层 NPU example 校验；内层 CPU UT 的 fixt
 提交团队: 个人
 提交者: Cola_Coder
 
-系列首个 bool 输出的比较算子：输出 y 为 DT_BOOL（uint8 1 字节/元素），输出队列按 1 字节分配，与输入 dtype 解耦。Compare + Select 数据通路：Compare(CMPMODE::LE) 生成 bit-packed 比较掩码，Duplicate 构造真值向量，Select(VSEL_TENSOR_SCALAR_MODE) 归一化为干净的 bool 0/1，再 Cast(CAST_RINT) 半精度域转回 uint8 输出；低阶指令间加 PipeBarrier<PIPE_V> 同步。
+系列首个 bool 输出的比较算子：输出 y 为 DT_BOOL（uint8 1 字节/元素），输出队列按 1 字节分配，与输入 dtype 解耦。Compare + Select 数据通路：Compare(CMPMODE::LE) 生成 bit-packed 比较掩码，Duplicate 构造真值向量，Select(VSEL_TENSOR_SCALAR_MODE) 归一化为干净的 bool 0/1，再 Cast(CAST_RINT) 半精度域转回 uint8 输出；低阶指令间加 `PipeBarrier<PIPE_V>` 同步。
 
 多核切分：tiling 按 MIN_SPLIT_THRESHOLD=1024 控制每核最少数据量，blockFactor = CeilDiv(totalNum, usedCoreNum)，ubFactor 按 x1/x2 双缓冲队列 + bool 输出队列（1B）+ 掩码/真值/结果临时 Tensor 预算并预留一半 UB，分块对齐 256 元素满足 Compare/Select/Cast 的 256B 对齐要求，SetBlockDim 按实际所需核数启动。
 

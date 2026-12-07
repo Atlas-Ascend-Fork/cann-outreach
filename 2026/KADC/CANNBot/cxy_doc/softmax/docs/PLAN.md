@@ -85,7 +85,7 @@ def softmax_golden(x, dim=-1):
 | 2026-05-23 | 当前仅支持尾轴（axis=-1） | SoftMax 高阶 API 仅支持尾轴归约；非尾轴支持为 Phase 2 扩展 |
 | 2026-05-23 | 使用 SoftMax 高阶 API | 内部完成 ReduceMax+Sub+Exp+ReduceSum+Div 全流程，数值稳定且性能优化 |
 | 2026-05-23 | AdjustSoftMaxRes 后处理 | 处理 max==-FLT_MAX 的极端值行，将结果置为 0 |
-| 2026-05-23 | FP16 混合精度 | FP16 输入使用 SoftMax<half> 异质模板，sum/max 内部 float 计算 |
+| 2026-05-23 | FP16 混合精度 | FP16 输入使用 `SoftMax<half>` 异质模板，sum/max 内部 float 计算 |
 
 ---
 
