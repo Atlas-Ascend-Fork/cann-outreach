@@ -1,0 +1,26 @@
+{
+    "version": 3,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 19,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "ascend910b",
+            "displayName": "Build for ascend910b (Atlas A2)",
+            "binaryDir": "${sourceDir}/build",
+            "cacheVariables": {
+                "ASCEND_SOC_SERIES": "ascend910b",
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "ascend910b",
+            "configurePreset": "ascend910b",
+            "targets": ["binary", "package"]
+        }
+    ]
+}
