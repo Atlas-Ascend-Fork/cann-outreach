@@ -122,10 +122,12 @@
         {"ascend610lite", "Ascend610Lite"}, {"ascend031", "Ascend031"},                                                                                                                                                                      \
         {"ascend035", "Ascend035"},         {"kirinx90", "KrinX90"},                                                                                                                                                                         \
         {"kirin9030", "Kirin9030"},         {"mc62cm12a", "MC62CM12A"}};                                                                                                                                                                     \
-    std::string buildSocVersion = STR(BUILD_SOC_VERSION);                                                                                                                                                                                    \
-    if (!buildSocVersion.empty()) {                                                                                                                                                                                                          \
-        buildSocVersion = socToUpper[buildSocVersion];                                                                                                                                                                                       \
-    }                                                                                                                                                                                                                                        \
+    const std::string buildSocKey = STR(BUILD_SOC_VERSION); \
+    const auto socName = socToUpper.find(buildSocKey); \
+    if (socName == socToUpper.end()) { \
+        throw std::invalid_argument("Unsupported BUILD_SOC_VERSION: " + buildSocKey); \
+    } \
+    const auto& buildSocVersion = socName->second; \
     string compileInfoStringSuffix = R"(, "socVersion":)"                                                                                                                                                                                    \
                                      R"(")" +                                                                                                                                                                                                \
                                      buildSocVersion + R"("} })";                                                                                                                                                                            \
@@ -141,7 +143,11 @@
     map<string, string> socInfos;                                                                                                                                                                                                            \
     map<string, string> aicoreSpec;                                                                                                                                                                                                          \
     map<string, string> intrinsics;                                                                                                                                                                                                          \
-    map<string, string> socversions = {{"NpuArch", socToArch[buildSocVersion]},                                                                                                                                                              \
+    const auto socArch = socToArch.find(buildSocVersion); \
+    if (socArch == socToArch.end()) { \
+        throw std::invalid_argument("Missing architecture for SoC: " + buildSocVersion); \
+    } \
+    map<string, string> socversions = {{"NpuArch", socArch->second}, \
                                        {"Short_SoC_version", buildSocVersion}};                                                                                                                                                              \
     GetPlatFormInfos(compileInfoString.c_str(), socInfos, aicoreSpec, intrinsics);                                                                                                                                                           \
     auto tilingContext = contextHolder.GetContext();                                                                                                                                                                                         \

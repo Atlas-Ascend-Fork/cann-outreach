@@ -1,12 +1,10 @@
 #!/bin/bash
 set -e
 
-export BASE_PATH=$(
-  cd "$(dirname $0)"
-  pwd
-)
-export BUILD_PATH="${BASE_PATH}/build"
-export BUILD_OUT_PATH="${BASE_PATH}/build_out"
+BASE_PATH=$(cd -- "$(dirname -- "$0")" && pwd)
+export BASE_PATH
+export BUILD_PATH="${BASE_PATH:?}/build"
+export BUILD_OUT_PATH="${BASE_PATH:?}/build_out"
 
 CORE_NUMS=4
 if [ ${CORE_NUMS} -gt 8 ]; then
@@ -33,16 +31,24 @@ usage() {
 }
 
 clean_build() {
+  if [ -L "${BUILD_PATH}" ]; then
+    echo "build must not be a symlink" >&2
+    return 2
+  fi
   if [ -d "${BUILD_PATH}" ]; then
     echo "Cleaning build directory..."
-    rm -rf ${BUILD_PATH}/*
+    rm -rf -- "${BUILD_PATH:?}"/*
   fi
 }
 
 clean_build_out() {
+  if [ -L "${BUILD_OUT_PATH}" ]; then
+    echo "build_out must not be a symlink" >&2
+    return 2
+  fi
   if [ -d "${BUILD_OUT_PATH}" ]; then
     echo "Cleaning build_out directory..."
-    rm -rf ${BUILD_OUT_PATH}/*
+    rm -rf -- "${BUILD_OUT_PATH:?}"/*
   fi
 }
 
@@ -113,11 +119,12 @@ fi
 export CANNJUDGE_COMPILE_JOBS="$THREAD_NUM"
 CMAKE_ARGS="-DASCEND_COMPUTE_UNIT=$COMPUTE_UNIT -DCANNJUDGE_COMPILE_JOBS=$THREAD_NUM"
 
+if [ -L "$BUILD_PATH" ]; then echo "build must not be a symlink" >&2; exit 2; fi
 if [ ! -d "${BUILD_PATH}" ]; then
   mkdir -p "${BUILD_PATH}"
 fi
 
-[ -f "${BUILD_PATH}/CMakeCache.txt" ] && rm -f ${BUILD_PATH}/CMakeCache.txt
+[ -f "${BUILD_PATH}/CMakeCache.txt" ] && rm -f -- "${BUILD_PATH:?}/CMakeCache.txt"
 
 echo "----------------------------------------------------------------"
 SOURCE_FINGERPRINT=$(
@@ -128,9 +135,8 @@ SOURCE_FINGERPRINT=$(
     sha256sum "$BASE_PATH/CMakeLists.txt";
   } | sha256sum
 )
-if [ -L "$BUILD_PATH" ]; then echo "build must not be a symlink"; exit 2; fi
 if [ ! -f "$BUILD_PATH/.source-fingerprint" ] || [ "$(cat "$BUILD_PATH/.source-fingerprint")" != "$SOURCE_FINGERPRINT" ]; then
-  rm -rf "$BUILD_PATH"
+  rm -rf -- "${BUILD_PATH:?}"
   mkdir -p "$BUILD_PATH"
   printf '%s' "$SOURCE_FINGERPRINT" > "$BUILD_PATH/.source-fingerprint"
 fi
@@ -145,7 +151,7 @@ for target in all binary package install; do
   cmake --build . --target "$target" --parallel "$THREAD_NUM"
 done
 
-KERNEL_O=$(find ${BUILD_PATH}/op_kernel/ascendc_kernels/binary/${COMPUTE_UNIT} -name "*.o" 2>/dev/null | head -1)
+KERNEL_O=$(find "${BUILD_PATH}/op_kernel/ascendc_kernels/binary/${COMPUTE_UNIT}" -name "*.o" 2>/dev/null | head -1)
 if [ -z "$KERNEL_O" ]; then
     echo "[ERROR] Kernel binary not found"
     exit 1

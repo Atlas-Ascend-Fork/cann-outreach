@@ -5,6 +5,8 @@ if(NOT DEFINED SOC_VERSION)
     set(SOC_VERSION "Ascend910B")
 endif()
 
+string(TOLOWER "${SOC_VERSION}" BUILD_SOC_VERSION)
+
 message(STATUS "Building UT for SOC_VERSION: ${SOC_VERSION}")
 
 set(OP_HOST_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../../op_host)
@@ -37,7 +39,7 @@ target_include_directories(${OP_HOST_SO} PRIVATE
 )
 
 target_compile_definitions(${OP_HOST_SO} PRIVATE
-    BUILD_SOC_VERSION=${SOC_VERSION}
+    BUILD_SOC_VERSION=${BUILD_SOC_VERSION}
     _GLIBCXX_USE_CXX11_ABI=0
 )
 
@@ -65,7 +67,7 @@ target_include_directories(${UT_EXE} PRIVATE
 )
 
 target_compile_definitions(${UT_EXE} PRIVATE
-    BUILD_SOC_VERSION=${SOC_VERSION}
+    BUILD_SOC_VERSION=${BUILD_SOC_VERSION}
     _GLIBCXX_USE_CXX11_ABI=0
 )
 
