@@ -1,0 +1,7 @@
+build_out/
+build/
+*.o
+*.so
+*.run
+.cmake/
+CMakeUserPresets.json
