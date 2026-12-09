@@ -1,0 +1,17 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "default",
+      "displayName": "Default",
+      "description": "add_custom 算子默认编译配置",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "ASCEND_SOC_SERIES": "ascend910b",
+        "vendor_name": "customize"
+      }
+    }
+  ]
+}
