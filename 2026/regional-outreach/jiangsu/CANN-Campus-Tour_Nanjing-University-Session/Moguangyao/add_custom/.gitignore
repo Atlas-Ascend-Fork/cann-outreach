@@ -1,0 +1,16 @@
+# 构建产物
+build/
+build_out/
+cceprint/
+npuchk/
+stub_reg.log
+
+# 编译中间文件
+*.o
+*.so
+test/hello_addcpu
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
