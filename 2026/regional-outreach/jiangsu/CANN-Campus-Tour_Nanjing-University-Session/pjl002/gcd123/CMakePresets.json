@@ -1,0 +1,31 @@
+{
+    "version": 3,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 16,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "default",
+            "displayName": "gcd123 默认构建配置",
+            "description": "请按需修改 ASCEND_COMPUTE_UNIT 与 ASCEND_CANN_PACKAGE_PATH",
+            "generator": "Unix Makefiles",
+            "binaryDir": "${sourceDir}/build_out",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "ASCEND_COMPUTE_UNIT": "ascend910b",
+                "vendor_name": "customize",
+                "ENABLE_SOURCE_PACKAGE": "True",
+                "ENABLE_BINARY_PACKAGE": "True",
+                "ASCEND_CANN_PACKAGE_PATH": "/usr/local/Ascend/ascend-toolkit/latest"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "default",
+            "configurePreset": "default"
+        }
+    ]
+}
