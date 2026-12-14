@@ -2,7 +2,7 @@
 
 ## 题目背景
 
-Gelu（Gaussian Error Linear Unit）以标准正态分布的累积函数平滑门控输入，是 BERT、GPT 等预训练模型的标准激活。工程实现普遍采用 tanh 近似公式：`y = 0.5 * x * (1 + tanh(sqrt(2/pi) * (x + 0.044715 * x^3)))`，在精度损失可忽略的前提下将超越函数化为多项式 + tanh。
+Gelu（Gaussian Error Linear Unit）以标准正态分布的累积函数平滑门控输入，是 BERT、GPT 等预训练模型的标准激活。工程实现普遍采用 tanh 近似公式：`y = 0.5 * x * (1 + tanh(sqrt(2/pi) * (x + 0.044715 * x^3)))`，在精度损失可接受的情况下将超越函数化为多项式 + tanh。
 
 本题为开源仓规范化算子开发：基于 Ascend C 在昇腾 NPU 上完成 Gelu 算子的 Tiling 函数（op_host 侧）与核函数实现（op_kernel 侧）。本题是系列中**计算链最长的单输入算子**：三次多项式展开、`Tanh`、多次 `Mul/Add` 全链路复合，常量向量（0.044715 / sqrt(2/pi) / 1 / 0.5）在一块临时 Tensor 上依次复用，是激活家族的收官综合题。
 
