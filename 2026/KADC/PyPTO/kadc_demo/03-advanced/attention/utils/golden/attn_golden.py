@@ -109,7 +109,7 @@ def ifa_golden(q, kv, attn_sink, blk_cfa, start_pos, out, enable_flash=True, cmp
         q = q.to(fp64)
         kv = kv.to(fp64)
         b = start_pos.shape[0]
-        blk_size = k.shape[1]
+        blk_size = kv.shape[1]
         bs = q.shape[0]
         s1 = bs // b
         nkv = kv.shape[2]
@@ -470,21 +470,21 @@ def attention_golden(
     attn_out = torch.zeros(q_r.shape, dtype=q_r.dtype).to(device=q_r.device)
     attn_out1 = torch.zeros(q_r.shape, dtype=q_r.dtype).to(device=q_r.device)
     ifa_golden(
-        q_r,
-        key_cache,
-        value_cache,
-        block_tables,
-        actual_seq_lens,
-        attn_out,
+        q=q_r,
+        kv=key_cache,
+        attn_sink=None,
+        blk_cfa=block_tables,
+        start_pos=actual_seq_lens,
+        out=attn_out,
         enable_flash=False,
     )
     ifa_golden(
-        q_r,
-        key_cache,
-        value_cache,
-        block_tables,
-        actual_seq_lens,
-        attn_out1,
+        q=q_r,
+        kv=key_cache,
+        attn_sink=None,
+        blk_cfa=block_tables,
+        start_pos=actual_seq_lens,
+        out=attn_out1,
         enable_flash=True,
     )
     return attn_out, q_r, k_r, v_g, residual, key_cache, value_cache, attn_out1
