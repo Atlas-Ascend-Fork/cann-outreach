@@ -1,0 +1,24 @@
+/*!
+ * \file gelu_tiling_key.h
+ * \brief Tiling 模板参数定义
+ */
+
+#ifndef __GELU_TILING_KEY_H__
+#define __GELU_TILING_KEY_H__
+
+#include "ascendc/host_api/tiling/template_argument.h"
+
+#define GELU_FP16 0
+#define GELU_FP32 1
+#define GELU_FP16_SINGLE 2
+#define GELU_FP32_SINGLE 3
+
+ASCENDC_TPL_ARGS_DECL(
+    Gelu,
+    ASCENDC_TPL_UINT_DECL(schMode, 2, ASCENDC_TPL_UI_LIST, GELU_FP16, GELU_FP32, GELU_FP16_SINGLE, GELU_FP32_SINGLE));
+
+ASCENDC_TPL_SEL(ASCENDC_TPL_ARGS_SEL(
+    ASCENDC_TPL_UINT_SEL(schMode, ASCENDC_TPL_UI_LIST, GELU_FP16, GELU_FP32, GELU_FP16_SINGLE, GELU_FP32_SINGLE),
+    ASCENDC_TPL_KERNEL_TYPE_SEL(ASCENDC_TPL_AIV_ONLY)));
+
+#endif
