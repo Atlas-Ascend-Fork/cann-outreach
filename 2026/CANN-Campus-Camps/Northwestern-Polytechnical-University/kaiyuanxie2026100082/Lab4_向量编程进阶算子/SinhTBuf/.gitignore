@@ -1,0 +1,7 @@
+/build/
+/build_clean/
+/build_run.*/
+/input/
+/output/
+__pycache__/
+*.pyc
