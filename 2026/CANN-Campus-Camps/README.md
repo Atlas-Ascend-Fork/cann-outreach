@@ -8,13 +8,13 @@
 CANN-Campus-Camps/
 ├── README.md                                                 # 本文档
 ├── Southeast-University/                                     # 东南大学
-│       └── {gitcode用户名}/                                   # 开发者 gitcode 账号
+│       └── {GitCode用户名}/                                   # 开发者 GitCode 账号
 │           └── {任务名称}/                                    # 贡献内容
 ├── Xian-University-of-Posts-and-Telecommunications/          # 西安邮电大学
-│       └── {gitcode用户名}/                                   # 开发者 gitcode 账号
+│       └── {GitCode用户名}/                                   # 开发者 GitCode 账号
 │           └── {任务名称}/                                    # 贡献内容
 └── Beijing-University-of-Posts-and-Telecommunications/       # 北京邮电大学
-        └── {gitcode用户名}/                                   # 开发者 gitcode 账号
+        └── {GitCode用户名}/                                   # 开发者 GitCode 账号
             └── {任务名称}/                                    # 贡献内容
 ```
 
@@ -28,7 +28,7 @@ CANN-Campus-Camps/
 
 ### 提交步骤
 1. 在对应 **活动目录** 下创建以 **高校名称** 命名的文件夹
-2. 在活动文件夹下创建以 **gitcode用户名** 命名的文件夹
+2. 在活动文件夹下创建以 **GitCode用户名** 命名的文件夹
 3. 在用户名文件夹下创建以 **任务名称** 命名的文件夹
 4. 按照任务要求提交贡献内容
 5. 提交 Pull Request 到本仓库
