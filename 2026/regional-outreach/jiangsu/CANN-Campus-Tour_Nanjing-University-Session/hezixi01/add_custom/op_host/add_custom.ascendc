@@ -1,0 +1,52 @@
+/*
+ * add_custom Host 侧实现
+ * 算子名称: add_custom
+ * 功能: z = x + y (逐元素加法)
+ * 输入: x [N2, N1] float16 ND
+ * 输入: y [N2, N1] float16 ND
+ * 输出: z [N2, N1] float16 ND
+ */
+#include "register/op_impl_registry.h"
+#include "log/log.h"
+
+using namespace ge;
+
+namespace ops {
+
+class AddCustom {
+public:
+    static ge::graphStatus InferShape(gert::InferShapeContext *context) {
+        const gert::Shape *x_shape = context->GetInputShape(0);
+        GE_CHECK_NOTNULL(x_shape);
+        gert::Shape *z_shape = context->GetOutputShape(0);
+        GE_CHECK_NOTNULL(z_shape);
+        *z_shape = *x_shape;
+
+        // 校验 y 的 shape 与 x 一致
+        const gert::Shape *y_shape = context->GetInputShape(1);
+        GE_CHECK_NOTNULL(y_shape);
+        if (x_shape->GetDimNum() != y_shape->GetDimNum()) {
+            OP_LOGE("add_custom", "Input x and y dim mismatch: x has %zu dims, y has %zu dims",
+                     x_shape->GetDimNum(), y_shape->GetDimNum());
+            return ge::GRAPH_FAILED;
+        }
+        for (size_t i = 0; i < x_shape->GetDimNum(); ++i) {
+            if (x_shape->GetDim(i) != y_shape->GetDim(i)) {
+                OP_LOGE("add_custom", "Input x and y shape mismatch at dim %zu: x=%zu, y=%zu",
+                         i, static_cast<size_t>(x_shape->GetDim(i)), static_cast<size_t>(y_shape->GetDim(i)));
+                return ge::GRAPH_FAILED;
+            }
+        }
+        return ge::GRAPH_SUCCESS;
+    }
+
+    static ge::graphStatus InferDataType(gert::InferDataTypeContext *context) {
+        const ge::DataType x_dtype = context->GetInputDataType(0);
+        context->SetOutputDataType(0, x_dtype);
+        return ge::GRAPH_SUCCESS;
+    }
+};
+
+IMPL_OP(add_custom).InferShape(AddCustom::InferShape).InferDataType(AddCustom::InferDataType);
+
+}  // namespace ops
