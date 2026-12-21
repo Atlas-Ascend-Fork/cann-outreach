@@ -1,0 +1,30 @@
+{
+    "op_name": "AddCustom",
+    "stream_name": "ASCEND",
+    "input_desc": [
+        {
+            "param_name": "x1",
+            "parent_format": "ND",
+            "format": "ND",
+            "type": ["float16"],
+            "shape": [-1, -1]
+        },
+        {
+            "param_name": "y1",
+            "parent_format": "ND",
+            "format": "ND",
+            "type": ["float16"],
+            "shape": [-1, -1]
+        }
+    ],
+    "output_desc": [
+        {
+            "param_name": "z1",
+            "parent_format": "ND",
+            "format": "ND",
+            "type": ["float16"],
+            "shape": [-1, -1]
+        }
+    ],
+    "attr_list": []
+}
