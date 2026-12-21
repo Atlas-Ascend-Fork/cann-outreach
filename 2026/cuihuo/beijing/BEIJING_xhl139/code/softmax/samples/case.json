@@ -1,0 +1,52 @@
+{
+  "source_case": "npu_cases[0]",
+  "function": "impl",
+  "attributes": {
+    "dim": -1
+  },
+  "inputs": [
+    {
+      "name": "x",
+      "kind": "required",
+      "tensors": [
+        {
+          "file": "x.bin",
+          "dtype": "float16",
+          "shape": [
+            1024,
+            1024
+          ],
+          "bytes": 2097152,
+          "elements": 1048576,
+          "range": [
+            -1,
+            1
+          ],
+          "value": null,
+          "url": null
+        }
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "name": "y",
+      "kind": "required",
+      "tensors": [
+        {
+          "file": "y.bin",
+          "dtype": "float16",
+          "shape": [
+            1024,
+            1024
+          ],
+          "bytes": 2097152,
+          "elements": 1048576,
+          "rtol": 0.001,
+          "atol": 0.001,
+          "tol": 0.001
+        }
+      ]
+    }
+  ]
+}
