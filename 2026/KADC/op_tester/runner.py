@@ -42,9 +42,18 @@ def _flatten_outputs(x) -> List[torch.Tensor]:
     return [x]
 
 
-def _compare(npu_out, golden_out, atol: float, rtol: float) -> Tuple[bool, float, float, str]:
+def _compare(
+    npu_out, golden_out, atol: float, rtol: float, expected_output_count: int | None = None
+) -> Tuple[bool, float, float, str]:
     npu_list = _flatten_outputs(_to_cpu_list(npu_out))
     gold_list = _flatten_outputs(_to_cpu_list(golden_out))
+    if expected_output_count is not None and (
+        len(npu_list) != expected_output_count or len(gold_list) != expected_output_count
+    ):
+        return False, float("inf"), float("inf"), (
+            f"output count mismatch: expected={expected_output_count} "
+            f"npu={len(npu_list)} golden={len(gold_list)}"
+        )
     if len(npu_list) != len(gold_list):
         return False, float("inf"), float("inf"), f"output count mismatch: npu={len(npu_list)} golden={len(gold_list)}"
     max_diff = 0.0
@@ -110,7 +119,7 @@ def run_one(
         return CaseResult(label, shapes, attrs, False, float("inf"), float("inf"), f"npu call error: {e}", time.perf_counter() - t0)
     torch.npu.synchronize() if hasattr(torch, "npu") and torch.npu.is_available() else None
     elapsed = time.perf_counter() - t0
-    ok, mx, mn, msg = _compare(npu_out, golden_out, spec.atol, spec.rtol)
+    ok, mx, mn, msg = _compare(npu_out, golden_out, spec.atol, spec.rtol, spec.num_outputs)
     return CaseResult(label, shapes, attrs, ok, mx, mn, msg, elapsed)
 
 
