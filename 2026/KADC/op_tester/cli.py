@@ -2,11 +2,22 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
-from typing import List
+from typing import Any, List
 
 from .config import load_config
 from .runner import run_tests
+
+
+def _json_safe(value: Any) -> Any:
+    if isinstance(value, float) and not math.isfinite(value):
+        return None
+    if isinstance(value, dict):
+        return {key: _json_safe(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_json_safe(item) for item in value]
+    return value
 
 
 def _parse_shape_arg(s: str) -> List[List[int]]:
@@ -67,9 +78,9 @@ def main(argv=None):
 
     if args.json_out:
         import dataclasses
-        payload = [dataclasses.asdict(r) for r in results]
+        payload = _json_safe([dataclasses.asdict(r) for r in results])
         with open(args.json_out, "w", encoding="utf-8") as f:
-            json.dump(payload, f, indent=2)
+            json.dump(payload, f, indent=2, allow_nan=False)
 
     failed = sum(1 for r in results if not r.passed)
     return 0 if failed == 0 else 1
