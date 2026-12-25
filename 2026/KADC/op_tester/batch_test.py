@@ -268,7 +268,7 @@ def write_reports(recs: List[OpRecord], out_dir: str):
     return md_path, csv_path, json_path
 
 
-def main():
+def main() -> int:
     print("=== CANNBot 算子批量测试 ===")
     recs = gather_all()
     out_dir = os.path.join(ROOT, "op_tester", "report")
@@ -281,7 +281,8 @@ def main():
     tp = sum(r.num_pass for r in recs)
     tf = sum(r.num_fail for r in recs)
     print(f"\n用例总计: {tot}  通过: {tp}  失败: {tf}")
+    return 1 if any(r.status not in ("PASS", "SKIP") for r in recs) else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
