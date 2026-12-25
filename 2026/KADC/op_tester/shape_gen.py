@@ -59,6 +59,12 @@ def gen_input_shapes(spec: OpSpec, rng: torch.Generator) -> Tuple[List[List[int]
 
 
 def make_input_tensor(shape: List[int], dtype: torch.dtype, strategy: str, rng: torch.Generator) -> torch.Tensor:
+    if strategy == "random" and dtype == torch.bool:
+        return torch.randint(0, 2, shape, generator=rng).to(dtype)
+
+    if strategy == "random" and not dtype.is_floating_point:
+        strategy = "int"
+
     if strategy == "zeros":
         return torch.zeros(shape, dtype=dtype)
     if strategy == "ones":
@@ -70,6 +76,8 @@ def make_input_tensor(shape: List[int], dtype: torch.dtype, strategy: str, rng: 
         mask = torch.randint(0, 2, shape, generator=rng).to(dtype)
         return t * mask
     if strategy == "int":
+        if dtype == torch.uint8:
+            return torch.randint(0, 101, shape, generator=rng).to(dtype)
         if dtype.is_floating_point:
             return torch.randint(-100, 101, shape, generator=rng).to(dtype)
         return torch.randint(-100, 101, shape, generator=rng).to(dtype)
