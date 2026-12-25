@@ -99,6 +99,8 @@ def compute(inputs, attrs):
     return x + alpha * y
 ```
 
+对应的 NPU 与 golden 输出必须具有相同 shape 和 dtype；不一致时该用例判为失败。
+
 - `inputs`：CPU 上的 `torch.Tensor` 列表。
 - `attrs`：属性字典（已按生成策略采样）。
 - 返回单个 `Tensor` 或 `list/tuple[Tensor]`（多输出）。

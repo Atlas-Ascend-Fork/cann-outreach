@@ -54,7 +54,7 @@ def _compare(npu_out, golden_out, atol: float, rtol: float) -> Tuple[bool, float
         if a.shape != b.shape:
             return False, float("inf"), float("inf"), f"shape mismatch: npu={tuple(a.shape)} golden={tuple(b.shape)}"
         if a.dtype != b.dtype:
-            b = b.to(a.dtype)
+            return False, float("inf"), float("inf"), f"dtype mismatch: npu={a.dtype} golden={b.dtype}"
         d = (a.float() - b.float()).abs()
         max_diff = max(max_diff, float(d.max().item()) if d.numel() else 0.0)
         mean_diff += float(d.mean().item()) * d.numel()
@@ -62,8 +62,6 @@ def _compare(npu_out, golden_out, atol: float, rtol: float) -> Tuple[bool, float
     mean_diff = mean_diff / total if total else 0.0
     ok = True
     for a, b in zip(npu_list, gold_list):
-        if a.dtype != b.dtype:
-            b = b.to(a.dtype)
         if not torch.allclose(a, b, atol=atol, rtol=rtol):
             ok = False
             break
